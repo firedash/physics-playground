@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { Flow } from './convection';
+import { Flow, GENTLE } from './convection';
 
-const run = (floor: (x: number) => number | null, seconds = 15, nx = 40, ny = 26) => {
-  const f = new Flow({ nx, ny, floor });
+const run = (floor: (x: number) => number | null, seconds = 15, nx = 40, ny = 26, more = {}) => {
+  const f = new Flow({ nx, ny, floor, ...more });
   for (let t = 0; t < seconds; t += 1 / 60) f.step(1 / 60);
   return f;
 };
@@ -14,11 +14,13 @@ describe('convection', () => {
   });
 
   it('rises above the flame, crosses at the top, sinks on the far side and returns along the bottom', () => {
-    const f = run((x) => (x < 0.25 ? 1 : null));
-    expect(f.velocity(4, 13)[1]).toBeGreaterThan(1);
-    expect(f.velocity(20, 23)[0]).toBeGreaterThan(0.5);
-    expect(f.velocity(36, 13)[1]).toBeLessThan(-0.3);
-    expect(f.velocity(20, 2)[0]).toBeLessThan(-0.5);
+    for (const seconds of [6, 12, 25]) {
+      const f = run((x) => (x < 0.15 ? 1 : null), seconds, 36, 28, GENTLE);
+      expect(f.velocity(2, 14)[1]).toBeGreaterThan(5);
+      expect(f.velocity(18, 25)[0]).toBeGreaterThan(1);
+      expect(f.velocity(33, 14)[1]).toBeLessThan(-0.4);
+      expect(f.velocity(18, 2)[0]).toBeLessThan(-1);
+    }
   });
 
   it('air near the ground blows from the cool side to the warm side, whichever that is', () => {

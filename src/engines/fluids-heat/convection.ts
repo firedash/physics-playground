@@ -13,6 +13,9 @@ import { clamp } from '../../kit/format';
  */
 export const DT = 1 / 60;
 
+/** Settings for a slow, syrupy flow that settles into one steady loop, as in a beaker. */
+export const GENTLE = { b: 40, nu: 6, kappa: 1.5, cooling: 0.15, drag: 0 };
+
 export interface FlowOptions {
   nx: number;
   ny: number;

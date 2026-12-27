@@ -1,6 +1,7 @@
 import { depthPressure, jetSpeed } from '../../engines/fluids-heat/pressure';
+import { warmth } from '../../engines/fluids-heat/sprites';
 import { clamp, fmt, TAU } from '../../kit/format';
-import { C, heat, mix } from '../../kit/palette';
+import { C, mix } from '../../kit/palette';
 import type { Pen } from '../../kit/pen';
 import { cloud, sun, tree } from '../../kit/sprites';
 import type { ViewInfo } from '../../kit/types';
@@ -132,13 +133,8 @@ function gauge(g: Pen, x: number, label: string, k: number, color: string, text?
 function breeze(g: Pen, s: S, p: P, v: ViewInfo): void {
   const { t } = v;
   g.rect(W.x, W.y, W.w, W.h, { fill: '#eaf4fc', r: 6 });
-  const cw = W.w / 30;
-  const ch = W.h / 12;
   g.clip(W.x, W.y, W.w, W.h, () => {
-    for (let i = 0; i < 30; i++) for (let j = 0; j < 12; j++) {
-      const T = s.flow.temp(i * 2 + 0.5, j * 2 + 0.5);
-      if (T > 0.015) g.rect(W.x + i * cw, W.y + W.h - (j + 1) * ch, cw + 0.5, ch + 0.5, { fill: heat(0.5 + T * 0.5), alpha: Math.min(0.75, T * 1.8) });
-    }
+    warmth(g, s.flow, W, 34, 14, 1.8);
     for (const q of s.specks) if (q.tail.length > 1) {
       g.path(q.tail.map(([x, y]) => [cellX(x), cellY(y)] as const), { color: C.ink, width: 1.6, alpha: 0.35 });
       g.circle(cellX(q.x), cellY(q.y), 2, { fill: C.ink, alpha: 0.75 });
