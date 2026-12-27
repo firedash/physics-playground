@@ -31,6 +31,8 @@ export interface Solution {
 
 /** Stands in for zero ohms. */
 const LINK = 1e-6;
+/** Currents below a microampere are rounding error left by near-zero resistances. */
+const DUST = 1e-6;
 
 function solveLinear(A: number[][], y: number[]): number[] {
   const n = y.length;
@@ -92,7 +94,7 @@ function solveOnce(branches: Branch[], lit: Set<string>): Solution & { piece: Re
   for (const b of branches) {
     drop[b.id] = piece[b.a] === piece[b.b] ? v[b.a] - v[b.b] : 0;
     const now = on.has(b) ? (drop[b.id] + push(b)) / Math.max(b.r, LINK) : 0;
-    i[b.id] = Math.abs(now) < 1e-8 ? 0 : now;
+    i[b.id] = Math.abs(now) < DUST ? 0 : now;
   }
   return { v, i, drop, piece };
 }
