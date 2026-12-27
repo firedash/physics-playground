@@ -1,4 +1,4 @@
-import { rad, rng, TAU } from '../../kit/format';
+import { deg, rad, rng, TAU } from '../../kit/format';
 import { C } from '../../kit/palette';
 import type { Pen } from '../../kit/pen';
 
@@ -58,12 +58,14 @@ const LAND: [number, number][][] = [
   [[95, 5], [105, -6], [103, -1]], [[109, 0], [117, 7], [116, -4], [110, -3]], [[131, -1], [141, -3], [150, -10], [138, -8]],
   [[130, 32], [140, 36], [141, 41], [137, 37]], [[80, 9.5], [82, 7], [80, 6]], [[-5, 50], [1, 52], [-3, 58], [-5, 56]],
 ];
-const ANT: [number, number][] = Array.from({ length: 37 }, (_, i) => [-180 + i * 10, -70 + 4 * Math.sin(i * 1.7)] as [number, number]);
+const ANT: [number, number][] = Array.from({ length: 37 }, (_, i) => [-180 + i * 10, -70 + 2.5 * Math.sin(i * 0.9)] as [number, number]);
 
 type Spot = [number, number, number];
 export interface GlobeView {
   /** Screen position of a place: x right, y down, and depth (positive = facing us). */
   at: (lon: number, lat: number) => Spot;
+  /** Longitude and latitude of the hidden point straight behind the centre. */
+  back: [number, number];
 }
 /**
  * Earth seen from far away with sunlight from the right.
@@ -78,6 +80,7 @@ export function globeView(x: number, y: number, r: number, axis: Spot, noon: num
   a = [a[0] / l, a[1] / l, a[2] / l];
   const b: Spot = [n[1] * a[2] - n[2] * a[1], n[2] * a[0] - n[0] * a[2], n[0] * a[1] - n[1] * a[0]];
   return {
+    back: [deg(Math.atan2(-b[2], -a[2])) + noon, deg(Math.asin(-n[2]))],
     at(lon, lat) {
       const q = rad(lon - noon);
       const c = Math.cos(rad(lat));
@@ -87,6 +90,17 @@ export function globeView(x: number, y: number, r: number, axis: Spot, noon: num
       return [x + r * v[0], y - r * v[1], v[2]];
     },
   };
+}
+
+function inside(poly: readonly (readonly [number, number])[], [lon, lat]: [number, number]): boolean {
+  const x = ((((lon + 180) % 360) + 360) % 360) - 180;
+  let hit = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    if (yi > lat !== yj > lat && x < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
 }
 
 /** Draws the globe: sea, land, latitude lines, and the night half shaded. */
@@ -115,7 +129,15 @@ export function globe(g: Pen, x: number, y: number, r: number, view: GlobeView, 
         }
       }
     }
-    if (seen) g.path(out, { fill, closed: true });
+    if (!seen) return;
+    const c = g.ctx;
+    c.beginPath();
+    // If the hidden centre lies inside this land, the outline along the rim runs the long way round.
+    if (inside(pts, view.back)) c.arc(x, y, r, 0, TAU);
+    out.forEach(([px, py], i) => (i ? c.lineTo(px, py) : c.moveTo(px, py)));
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill('evenodd');
   };
   g.clipCircle(x, y, r, () => {
     for (const land of LAND) shape(land, '#7fb069');

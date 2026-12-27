@@ -92,7 +92,7 @@ strings:
   pk.shukla: Shukla paksha
   pk.krishna: Krishna paksha
   solarYear: "Solar year: 365 days, once round the Sun"
-  lunarYear: "12 lunar months, purnima to purnima"
+  lunarYear: "12 lunar months, purnima in the middle of each"
   markDay: "Day {n}"
   title.eid: "Eid-ul-Fitr: always 12 lunar months apart"
   title.diwali: "Diwali: an extra month is added when needed"
