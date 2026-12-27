@@ -140,10 +140,11 @@ function rampView(g: Pen, s: S, p: P, v: ViewInfo, q: Live): void {
   g.at(x, y, () => crate(g, 0, 0, k, k), -a);
   g.text(x - (sn * k) / 2, y - (c * k) / 2, `${p.mass}`, { size: 11, align: 'center', weight: 'bold', bg: '#f3dcb8' });
   const bx = x - (k / 2) * c - k * sn - 17;
-  person(g, bx, bx < foot ? FLOOR : FLOOR - ((bx - foot) * sn) / c, 62, { arms: 'push', shirt: C.green });
+  const feet = bx < foot ? FLOOR : FLOOR - ((bx - foot) * sn) / c;
+  person(g, bx, feet, 62, { arms: 'push', shirt: C.green });
   const cx = x - sn * (k + 8);
   const cy = y - c * (k + 8);
-  force(g, v, 'effort', q.effort, cx, cy, c, -sn, Math.min(Math.max(cx, 76), 196), cy - 30);
+  force(g, v, 'effort', q.effort, cx, cy, c, -sn, Math.min(Math.max(cx, 76), 196), Math.min(cy - 30, feet - 76));
   force(g, v, 'load', q.load, x, Math.min(y + 1, PANEL - 3 - q.load * F), 0, 1, Math.max(8, Math.min(x + 26, 196)), PANEL - 12);
   if (s.pulled > 0.05) g.arrow(foot + 4, FLOOR + 5, s.pulled * M * c, -s.pulled * M * sn, { color: C.velocity, width: 3 });
 }
