@@ -6,7 +6,7 @@ Where the build spec left something open, or was changed. Scene-level decisions 
 | --- | --- | --- |
 | Process | All milestones built in one go; no approval step per scene | Asked for by the project owner. The texts and questions have therefore **not** been reviewed by a teacher |
 | Repository name | Site runs at `/physics-playground/`, not `/physics-intuition-lab/` | It follows the repository's real name. Change `base` in `site.config.ts` if it is renamed |
-| Second language | Hindi: all buttons and labels, plus the flagship scene of each class. Other pages show English text inside the Hindi site | The spec asked for one working second language and did not name it. The Hindi needs a check by a Hindi-medium science teacher |
+| Second language | Built in Hindi (all buttons and labels, plus the flagship scene of each class), then hidden: the site is English only. The files stay in `src/content/hi/`, still tested, and one line in `site.config.ts` shows them | The owner asked to hide it for now. It needs a check by a Hindi-medium science teacher before it is shown |
 | 9.4 Falling and orbits | Built and marked "Extra", with a note to check the textbook | Optional in the spec until a teacher confirms the chapter |
 | Formulas | KaTeX writes MathML at build time | No maths fonts, styles or script reach the phone |
 | Text files | Read by a small loader with a strict schema, not Astro content collections | The same loader runs in the unit tests, so a mistake in a text file fails `npm test` with the field's name |

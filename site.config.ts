@@ -16,10 +16,10 @@ export const siteConfig = {
     telemetry: 'on-send' as 'on-send' | 'class-code',
   },
 
-  /** The first language is the default. Text missing from another language falls back to it. */
-  languages: [
-    { code: 'en', name: 'English' },
-    { code: 'hi', name: 'हिन्दी' },
-  ],
+  /**
+   * Languages shown on the site. The first is the default; text missing from another falls back to it.
+   * Hindi is hidden for now. To show it, add { code: 'hi', name: 'हिन्दी' } below.
+   */
+  languages: [{ code: 'en', name: 'English' }],
 };
 export type Lang = 'en' | 'hi';

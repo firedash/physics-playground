@@ -65,7 +65,6 @@ Every word is in a text file: `src/content/en/concepts/` has one file per scene.
 
 - After changing a question, an explanation or a challenge, raise `version` by one. The summary then keeps the results before and after the change apart.
 - Fill in `activity` with the matching activity from your textbook. It is empty because we did not want to guess.
-- Hindi files are in `src/content/hi/concepts/`. Anything missing there appears in English.
 - To change how a scene behaves, ask Claude Code. Name the scene and say what you saw in the summary.
 
 Please check these against your textbooks: each scene's chapter link, and whether [Falling and orbits](~/c/9-4-falling-and-orbits/) (Class 9) and the fuse in [Hot wires](~/c/8-2-hot-wires/) (Class 8) belong in your course.

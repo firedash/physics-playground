@@ -1,3 +1,4 @@
+import { siteConfig } from '../../site.config';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { guess, open, params, watch } from './helpers';
@@ -109,7 +110,7 @@ test('dragging a track point reshapes the track', async ({ page }) => {
   expect((await params(page)).y2).toBeGreaterThan(1);
 });
 
-for (const path of ['', 'class/9/', 'strand/light/', 'teachers/', 'hi/', 'hi/class/9/', `hi/c/${PILOT}/`, 'nothing-here/']) {
+for (const path of ['', 'class/9/', 'strand/light/', 'teachers/', 'nothing-here/']) {
   test(`/${path} is accessible and fits`, async ({ page }) => {
     const errors = watch(page);
     await page.goto(path || './');
@@ -126,6 +127,12 @@ test('the home page asks for a guess and shows the answer', async ({ page }) => 
   await expect(page.locator('.hero-go')).toBeVisible();
 });
 
+test('only the languages in site.config.ts are on the site', async ({ page, request }) => {
+  await page.goto('./');
+  await expect(page.locator('link[hreflang], a[hreflang]')).toHaveCount(siteConfig.languages.length > 1 ? 2 * siteConfig.languages.length - 1 : 0);
+  if (!siteConfig.languages.some((l) => (l.code as string) === 'hi')) expect((await request.get('hi/')).status()).toBe(404);
+});
+
 test('every internal link leads somewhere', async ({ page, request }) => {
   const seen = new Set<string>();
   const queue = [''];
@@ -138,7 +145,7 @@ test('every internal link leads somewhere', async ({ page, request }) => {
       if (!l.startsWith(root) || seen.has(l)) continue;
       seen.add(l);
       expect((await request.get(l)).status(), l).toBe(200);
-      if (/\/(class|strand)\/[^/]+\/$/.test(l) && !l.includes('/hi/')) queue.push(l);
+      if (/\/(class|strand)\/[^/]+\/$/.test(l)) queue.push(l);
     }
   }
   expect(seen.size).toBeGreaterThan(10);
