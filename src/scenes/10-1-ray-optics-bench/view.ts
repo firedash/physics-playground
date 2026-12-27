@@ -1,4 +1,4 @@
-import { aim, arrowThing, blurred, cm, drawAxis, drawElement, drawRay, drawScreen, RAY, signArrow } from '../../engines/rays/bench';
+import { aim, arrowThing, blurred, cm, drawAxis, drawElement, drawRay, drawScreen, names, RAY, signArrow } from '../../engines/rays/bench';
 import { clamp, fmt } from '../../kit/format';
 import { C } from '../../kit/palette';
 import type { Pen } from '../../kit/pen';
@@ -39,10 +39,11 @@ export function draw(g: Pen, s: S, p: P, v: ViewInfo): void {
 
   // Names of the two arrows
   const ox = b.x - b.d * b.k;
-  g.text(clamp(ox, 22, 330), b.y + 24, t('object'), { size: 11, align: 'center', color: C.green, weight: 'bold', bg: 'rgba(255,255,255,.8)' });
+  const at = names(b, FLOOR);
+  const tag = { size: 11, align: 'center', weight: 'bold', bg: 'rgba(255,255,255,.85)' } as const;
+  g.text(clamp(at.object[0], 24, 330), at.object[1], t('object'), { ...tag, color: C.green });
   if (inside) {
-    const near = Math.abs(ix - ox) < 60 && r.m > 0;
-    g.text(clamp(ix, 22, 336), r.m > 0 ? (near ? b.y + 38 : b.y + 24) : Math.max(12, b.y - 12), t('image'), { size: 11, align: 'center', color: C.red, weight: 'bold', bg: 'rgba(255,255,255,.8)' });
+    g.text(clamp(at.image[0], 24, 336), at.image[1], t('image'), { ...tag, color: C.red });
   } else {
     const right = r.mirror ? !r.real : r.real;
     g.text(right ? g.w - 6 : 6, 14, Number.isFinite(r.v) ? t(right ? 'off.right' : 'off.left') : t('off.never'), { size: 11, align: right ? 'right' : 'left', color: C.red, weight: 'bold', bg: C.paper });

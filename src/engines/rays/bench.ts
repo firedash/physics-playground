@@ -170,3 +170,18 @@ export function signArrow(g: Pen, x: number, y: number, to: number, label: strin
   g.text(clamp(px, tw, w - tw), y, label, { size: 11, align: 'center', color, weight: 'bold', bg: C.paper });
 }
 export const cm = (v: number) => (Number.isFinite(v) ? `${v > 0 ? '+' : ''}${fmt(v, 1)} cm` : '∞');
+
+/**
+ * Where to name the object and its image so that neither name sits on a ray or on the other.
+ * A real image hangs below the axis: its name goes beside the tip, on the side the rays have left.
+ * A virtual one stands on the axis: its name goes under its foot.
+ */
+export function names(b: Bench, floor: number): { object: V2; image: V2 } {
+  const { w, m, real } = place(b);
+  const ox = b.x - b.d * b.k;
+  const ix = b.x + way(b) * w * b.k;
+  const over = b.y - b.h * b.k - 21;
+  if (real) return { object: [ox, over], image: [ix - way(b) * 28, Math.min(floor - 9, b.y - m * b.h * b.k + 12)] };
+  if (b.el === 'convex-mirror') return { object: [ox - 20, b.y + 27], image: [ix + 10, b.y + 27] };
+  return { object: [ox + (b.el === 'convex-lens' ? 18 : -18), over], image: [ix, b.y + 27] };
+}

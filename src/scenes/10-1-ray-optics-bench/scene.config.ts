@@ -54,8 +54,8 @@ export default defineScene<P, S>({
     const f = p.el === 'mystery' ? '?' : fmt(r.f, 1);
     if (!Number.isFinite(r.v)) return [r.mirror ? '1/v + 1/u = 1/f' : '1/v − 1/u = 1/f', `1/v = 0`];
     return r.mirror
-      ? [`1/v + 1/u = 1/f:  1/${sg(r.v)} + 1/${sg(r.u)} = 1/${sg(r.f)}`, `m = −v/u = −${sg(r.v)}/${sg(r.u)} = ${fmt(r.m, 2)}`]
-      : [`1/v − 1/u = 1/f:  1/${sg(r.v)} − 1/${sg(r.u)} = 1/${f === '?' ? f : sg(r.f)}`, `m = v/u = ${fmt(r.v, 1)}/${sg(r.u)} = ${fmt(r.m, 2)}`];
+      ? ['1/v + 1/u = 1/f', `1/${sg(r.v)} + 1/${sg(r.u)} = 1/${sg(r.f)}`, `m = −v/u = −${sg(r.v)}/${sg(r.u)} = ${fmt(r.m, 2)}`]
+      : ['1/v − 1/u = 1/f', `1/${sg(r.v)} − 1/${sg(r.u)} = 1/${f === '?' ? f : sg(r.f)}`, `m = v/u = ${fmt(r.v, 1)}/${sg(r.u)} = ${fmt(r.m, 2)}`];
   },
   describe(_s, p, t) {
     const r = reading(p);

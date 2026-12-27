@@ -1,4 +1,4 @@
-import { aim, bendRay, blurred, drawAxis, drawElement, drawRay, drawScreen, RAY } from '../../engines/rays/bench';
+import { aim, bendRay, blurred, drawAxis, drawElement, drawRay, drawScreen, names, RAY } from '../../engines/rays/bench';
 import type { V2 } from '../../engines/rays/optics';
 import { clamp } from '../../kit/format';
 import { C } from '../../kit/palette';
@@ -42,9 +42,10 @@ export function draw(g: Pen, _s: S, p: P, v: ViewInfo): void {
     if (Number.isFinite(h)) flame(g, ix, b.y, h, q.real);
     flame(g, ox, b.y, b.h * b.k);
   });
-  g.text(clamp(ox, 24, 330), b.y + 14, t('candle'), { ...label, color: C.green });
+  const at = names(b, FLOOR);
+  g.text(clamp(at.object[0], 26, 334), at.object[1], t('candle'), { ...label, color: C.green });
   const inside = ix > 8 && ix < g.w - 8 && b.y - h > -6 && b.y - h < FLOOR + 8;
-  if (inside) g.text(clamp(ix, 24, 334), h > 0 ? b.y + (Math.abs(ix - ox) < 50 ? 30 : 14) : b.y - 12, t('image'), { ...label, color: C.red });
+  if (inside) g.text(clamp(at.image[0], 24, 336), at.image[1], t('image'), { ...label, color: C.red });
   else {
     const right = q.mirror !== q.real;
     g.text(right ? g.w - 8 : 8, 16, t(!Number.isFinite(h) ? 'off.never' : right ? 'off.right' : 'off.left'), { ...label, align: right ? 'right' : 'left', color: C.red });
@@ -122,8 +123,9 @@ function sunlight(g: Pen, p: P, { t, clock }: ViewInfo): void {
       g.text(clamp(fx, w, g.w - w), b.y + 64, say, { ...label, color: C.red });
       g.line(fx, b.y + 5, fx, b.y + 56, { color: C.red, width: 1, dash: [2, 3] });
     }
-    sun(g, 16, 16, 9);
-    g.text(36, 14, t('sunlight'), { size: 11, weight: 'bold' });
+    g.rect(4, 3, g.measure(t('sunlight'), 11, 'bold') + 42, 27, { fill: '#eef5fc', r: 8 });
+    sun(g, 19, 16.5, 7.5);
+    g.text(38, 17, t('sunlight'), { size: 11, weight: 'bold' });
   });
   g.line(0, FLOOR, g.w, FLOOR, { color: C.line, width: 1 });
   const hot = s < 1 && gathers(p);
