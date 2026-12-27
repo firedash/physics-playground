@@ -12,7 +12,7 @@ export function strip(
   const X = (t: number) => b.x + ((t - o.t[0]) / (o.t[1] - o.t[0])) * b.w;
   const Y = (y: number) => b.y + b.h - ((y - o.y[0]) / (o.y[1] - o.y[0])) * b.h;
   g.rect(b.x, b.y, b.w, b.h, { fill: C.paper });
-  for (let t = o.t[0]; t <= o.t[1] + 1e-6; t += o.tTick) {
+  for (let t = Math.ceil(o.t[0] / o.tTick - 1e-9) * o.tTick; t <= o.t[1] + 1e-6; t += o.tTick) {
     g.line(X(t), b.y, X(t), b.y + b.h, { color: C.line, width: 0.75 });
     if (o.tLabels) g.text(X(t), b.y + b.h + 4, t + o.tTick > o.t[1] + 1e-6 ? `${fmt(t, 0)} s` : fmt(t, 0), { size: 10, align: 'center', base: 'top', color: C.soft });
   }
