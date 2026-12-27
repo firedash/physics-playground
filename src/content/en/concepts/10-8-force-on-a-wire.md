@@ -7,7 +7,7 @@ level: 3
 ncert:
   textbook: "Science, Class X"
   chapter: 12
-  chapterTitle: Magnetic Effects of Electric Current
+  chapterTitle: "Magnetic Effects of Electric Current"
   activity: ""
 title: Force on a wire and home wiring
 bigQuestion: "What makes a wire jump when it carries current between the poles of a magnet?"

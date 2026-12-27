@@ -7,7 +7,7 @@ level: 1
 ncert:
   textbook: "Curiosity, Grade 6"
   chapter: 4
-  chapterTitle: Exploring Magnets
+  chapterTitle: "Exploring Magnets"
   activity: ""
 title: Magnet explorer
 bigQuestion: "Does a magnet pull everything made of metal?"

@@ -7,7 +7,7 @@ level: 1
 ncert:
   textbook: "Curiosity, Grade 6"
   chapter: 4
-  chapterTitle: Exploring Magnets
+  chapterTitle: "Exploring Magnets"
   activity: ""
 title: Find north
 bigQuestion: "How did sailors find their way before phones and GPS?"

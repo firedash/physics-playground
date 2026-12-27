@@ -7,7 +7,7 @@ level: 3
 ncert:
   textbook: "Science, Class X"
   chapter: 12
-  chapterTitle: Magnetic Effects of Electric Current
+  chapterTitle: "Magnetic Effects of Electric Current"
   activity: ""
 title: Magnetic field explorer
 bigQuestion: "A compass needle swings when a nearby wire carries current. What reaches across the gap?"
