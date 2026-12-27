@@ -11,13 +11,13 @@ const WORK = C.purple;
 const LABEL = { size: 12, weight: 'bold' as const, bg: 'rgba(255,255,255,.78)' };
 
 /** Upright tank that fills with joules. */
-function meter(g: Pen, x: number, y: number, h: number, joules: number, max: number, title: string): void {
+function meter(g: Pen, x: number, y: number, h: number, joules: number, max: number, title: string, numbers: boolean): void {
   g.text(x, y - 10, title, { size: 12, weight: 'bold', align: 'center' });
   g.rect(x - 15, y, 30, h, { fill: C.wash, color: C.metalDark, width: 1.5, r: 5 });
   const k = Math.min(1, joules / max) * (h - 4);
   if (k > 0.3) g.rect(x - 13, y + h - 2 - k, 26, k, { fill: WORK, r: 3 });
   for (let i = 1; i < 4; i++) g.line(x - 15, y + (h * i) / 4, x - 9, y + (h * i) / 4, { color: C.metalDark, width: 1 });
-  g.text(x, y + h + 13, `${fmt(joules, 0)} J`, { size: 15, weight: 'bold', align: 'center' });
+  if (numbers) g.text(x, y + h + 13, `${fmt(joules, 0)} J`, { size: 15, weight: 'bold', align: 'center' });
 }
 
 function crateView(g: Pen, s: S, p: P, v: ViewInfo, runs: Run[]): void {
@@ -43,10 +43,10 @@ function crateView(g: Pen, s: S, p: P, v: ViewInfo, runs: Run[]): void {
   if (!s.done && p.force) {
     const len = Math.max(8, p.force * 0.75);
     g.arrow(Math.min(x - 20, 354 - len), y - 52, len, 0, { color: C.force, width: 5 });
-    g.text(Math.min(x - 20, 272), y - 68, `${t('force')} ${p.force} N`, { ...LABEL, color: C.force });
+    g.text(Math.min(x - 20, 272), y - 68, v.numbers ? `${t('force')} ${p.force} N` : t('force'), { ...LABEL, color: C.force });
   }
   const stuck = !s.done && s.crate.v === 0 && s.t > 0.4;
-  if (stuck || s.done) g.text(180, 20, stuck ? t('stuck') : t('did', { f: p.force, d: fmt(p.distance, 1), w: fmt(crateWork(s, p), 0) }), { ...LABEL, size: 13, align: 'center', wrap: 330 });
+  if (stuck || (s.done && v.numbers)) g.text(180, 20, stuck ? t('stuck') : t('did', { f: p.force, d: fmt(p.distance, 1), w: fmt(crateWork(s, p), 0) }), { ...LABEL, size: 13, align: 'center', wrap: 330 });
 
   g.rect(0, 168, g.w, g.h - 168, { fill: C.paper });
   g.line(0, 168, g.w, 168, { color: C.line, width: 1 });
@@ -55,13 +55,13 @@ function crateView(g: Pen, s: S, p: P, v: ViewInfo, runs: Run[]): void {
   // Earlier pushes stay as outlines: same area, same work.
   for (const [f, d] of runs) if (f !== p.force || d !== p.distance) {
     g.rect(pl.X(0), pl.Y(f), pl.X(d) - pl.X(0), base - pl.Y(f), { color: C.soft, dash: [5, 3], width: 1.4 });
-    g.text(pl.X(d) - 3, pl.Y(f) + 8, `${fmt(f * d, 0)} J`, { size: 10, align: 'right', color: C.soft });
+    g.text(pl.X(d) - 3, pl.Y(f) + 8, v.numbers ? `${fmt(f * d, 0)} J` : '', { size: 10, align: 'right', color: C.soft });
   }
   const w = pl.X(s.crate.x) - pl.X(0);
   if (w > 0.5) g.rect(pl.X(0), pl.Y(p.force), w, base - pl.Y(p.force), { fill: WORK, alpha: 0.75, hatch: 'rgba(255,255,255,.35)' });
   g.line(pl.X(0), pl.Y(p.force), pl.X(p.distance), pl.Y(p.force), { color: C.force, width: 2 });
   if (w > 74 && base - pl.Y(p.force) > 18) g.text(pl.X(0) + w / 2, (base + pl.Y(p.force)) / 2, t('area'), { size: 11, align: 'center', weight: 'bold', color: C.paper });
-  meter(g, 314, 196, 116, crateWork(s, p), 1000, t('work'));
+  meter(g, 314, 196, 116, crateWork(s, p), 1000, t('work'), v.numbers);
 }
 
 function jobView(g: Pen, s: S, p: P, v: ViewInfo): void {
@@ -71,7 +71,7 @@ function jobView(g: Pen, s: S, p: P, v: ViewInfo): void {
   const wobble = v.playing && !q.over ? Math.sin(v.clock * 30) * 0.5 : 0;
   const force = (x: number, yy: number, dx: number, dy: number, lx: number, ly: number, align: 'left' | 'right' | 'center' = 'left') => {
     g.arrow(x, yy, dx, dy, { color: C.force, width: 5 });
-    g.text(lx, ly, `${t('force')} ${fmt(q.force, 0)} N`, { ...LABEL, color: C.force, align });
+    g.text(lx, ly, v.numbers ? `${t('force')} ${fmt(q.force, 0)} N` : t('force'), { ...LABEL, color: C.force, align });
   };
   if (p.job === 'lift') {
     const M = 11;
@@ -136,7 +136,7 @@ function jobView(g: Pen, s: S, p: P, v: ViewInfo): void {
     if (k > 0.004) g.rect(12, yy + 10, 262 * Math.min(1, k), 16, { fill: color, r: 3, hatch });
     g.text(282, yy + 18, text, { size: 14, weight: 'bold' });
   };
-  row(249, t('work.load'), q.joules / 3000, WORK, `${fmt(q.joules, 0)} J`);
+  row(249, t('work.load'), q.joules / 3000, WORK, v.numbers ? `${fmt(q.joules, 0)} J` : '');
   row(286, t('tired'), q.tired, '#e8b06a', t(q.tired > 0.66 ? 'tired.3' : q.tired > 0.25 ? 'tired.2' : 'tired.1'), 'rgba(255,255,255,.6)');
   g.text(180, 333, t(`why.${p.job !== 'wall' && p.far === 0 ? 'stand' : p.job}`), { size: 12, align: 'center', color: C.soft, wrap: 340 });
 }
@@ -171,7 +171,7 @@ function stairsView(g: Pen, s: S, p: P, v: ViewInfo): void {
   g.line(180, 230, 180, 342, { color: C.line, width: 1 });
   const chart = (x: number, name: string, vals: number[], max: number, unit: string, hide = false) => {
     g.text(x + 82, 233, name, { size: 12, weight: 'bold', align: 'center' });
-    bars(g, { x, y: 252, w: 164, h: 92 }, vals.map((q, i) => ({ label: t(i ? 'b' : 'a'), value: q, color: i ? C.orange : C.blue, hatch: i ? 'rgba(255,255,255,.5)' : undefined, text: `${hide && asked(p, i) ? '?' : fmt(q, 0)} ${unit}` })), max, { size: 11 });
+    bars(g, { x, y: 252, w: 164, h: 92 }, vals.map((q, i) => ({ label: t(i ? 'b' : 'a'), value: q, color: i ? C.orange : C.blue, hatch: i ? 'rgba(255,255,255,.5)' : undefined, text: v.numbers ? `${hide && asked(p, i) ? '?' : fmt(q, 0)} ${unit}` : undefined })), max, { size: 11 });
   };
   chart(8, t('work'), both.map((c) => c.joules * c.k), both[0].joules * 1.15, 'J');
   chart(188, t('power'), both.map((c) => (c.k > 0 ? c.watts : 0)), Math.max(...both.map((c) => c.watts)) * 1.15, 'W', true);
