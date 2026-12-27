@@ -1,3 +1,4 @@
+import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { conceptIds, getConcept, isTranslated, languages } from '../../src/lib/content';
 import { showNames, wordCount, renderBody } from '../../src/lib/markdown';
@@ -9,6 +10,7 @@ import curriculum from '../../src/content/curriculum.json';
 
 /** Rules every scene and concept file must keep. Run one with: npx vitest run contract -t 7-3 */
 const scenes = import.meta.glob<{ default: Scene }>('../../src/scenes/*/scene.config.ts', { eager: true });
+const files = import.meta.glob<string>('../../src/content/*/concepts/*.md', { eager: true, query: '?raw', import: 'default' });
 const sceneOf = (id: string) => scenes[`../../src/scenes/${id}/scene.config.ts`]?.default;
 
 function show(r: Runner): void {
@@ -162,6 +164,8 @@ describe.each(conceptIds)('%s', (id) => {
       expect(other.predict.options.map((o) => o.tag)).toEqual(c.predict.options.map((o) => o.tag));
       expect(other.challenges.map((g) => g.id)).toEqual(c.challenges.map((g) => g.id));
       expect(showNames(other.body).every((n) => n in scene.presets)).toBe(true);
+      const raw = parse(files[`../../src/content/${code}/concepts/${id}.md`].split('---\n')[1]);
+      expect(Object.keys(c.strings).filter((k) => !(k in raw.strings) && /[a-z]{2}/i.test(c.strings[k])), `${code}: not translated`).toEqual([]);
       for (const [k, v] of Object.entries(c.strings)) {
         const vars = (s: string) => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
         expect(vars(other.strings[k]), `${code} ${k}`).toEqual(vars(v));
