@@ -17,13 +17,13 @@ misconceptions:
   planets-close: "“Planets sit close together, as in the book.” Switch on true scale and walk: after Mars the student crosses 28 metres of nothing to reach Jupiter."
   stars-gone-by-day: "“Stars are not there in the daytime.” In the sky view, go to noon and switch off the daylight: the stars were there all along, hidden by the bright sky."
   stars-fixed: "“Stars stay in one place all night.” Let the night pass: the patterns stay the same, but the whole sky turns around Dhruva Tara."
-  sun-size: "“Planets are nearly as big as the Sun.” With the Sun as a cricket ball, even Jupiter is only the size of a pea or so."
+  sun-size: "“Planets are nearly as big as the Sun.” With the Sun as a cricket ball, even Jupiter is only about 7 mm wide, the size of a pea."
 predict:
   question: "Make the Sun as small as a cricket ball. How far away should you put Earth?"
   options:
     - { text: "About 10 cm, like in the textbook picture", tag: planets-close }
     - { text: "About 1 metre, and Earth is as big as a marble", tag: sun-size }
-    - { text: "About 8 metres, and Earth is smaller than a grain of sugar", tag: correct }
+    - { text: "About 8 metres, and Earth is as small as a grain of sugar", tag: correct }
 tryThis:
   - "Watch the planets go round. Which one finishes most rounds?"
   - "Switch on true scale and walk past Mars. How long before you meet another planet?"

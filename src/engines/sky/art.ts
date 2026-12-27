@@ -104,7 +104,7 @@ function inside(poly: readonly (readonly [number, number])[], [lon, lat]: [numbe
 }
 
 /** Draws the globe: sea, land, latitude lines, and the night half shaded. */
-export function globe(g: Pen, x: number, y: number, r: number, view: GlobeView, o: { lat?: number; axis?: boolean } = {}): void {
+export function globe(g: Pen, x: number, y: number, r: number, view: GlobeView, o: { lat?: number; axis?: boolean; night?: boolean } = {}): void {
   const pole = view.at(0, 90);
   const south = view.at(0, -90);
   const ax = (p: Spot) => [x + (p[0] - x) * 1.28, y + (p[1] - y) * 1.28] as const;
@@ -163,7 +163,7 @@ export function globe(g: Pen, x: number, y: number, r: number, view: GlobeView, 
     parallel(0, 'rgba(255,255,255,.65)', 1, [4, 3]);
     if (o.lat !== undefined) parallel(o.lat, '#ffd34d', 1.6);
     // Night: the half turned away from the Sun, which is always on the right.
-    g.rect(x - r, y - r, r, 2 * r, { fill: '#060b20', alpha: 0.62 });
+    if (o.night !== false) g.rect(x - r, y - r, r, 2 * r, { fill: '#060b20', alpha: 0.62 });
   });
   g.circle(x, y, r, { color: 'rgba(160,200,255,.55)', width: 1.2 });
   if (o.axis) for (const p of [pole, south]) if (p[2] >= 0) stick(p);

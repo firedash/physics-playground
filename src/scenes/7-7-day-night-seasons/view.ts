@@ -130,6 +130,8 @@ function dome(g: Pen, cx: number, cy: number, R: number, lat: number, dec: numbe
   if (tilt) {
     for (const m of [5, 11]) {
       const pts = path(declination(dayOf(m, 21), tilt), up ? C.soft : C.faint, 1.1, [3, 3]);
+      // On the solstice itself the thick line is this path: no second label.
+      if (Math.abs(declination(dayOf(m, 21), tilt) - dec) < tilt / 8) continue;
       // A low path passes close to the watcher, so its label goes to the side.
       const q = cy - pts[20][1] < 36 ? pts[6] : pts[20];
       g.text(q[0], q[1] - 8, t(`m${m}`).slice(0, 3), { size: 10, align: 'center', color: up ? C.ink : PALE });
