@@ -6,7 +6,7 @@ strand: sky-and-earth
 level: 3
 optional: true
 ncert:
-  textbook: Exploration
+  textbook: "Exploration"
   chapter: 6
   chapterTitle: "How Forces Affect Motion"
   activity: ""

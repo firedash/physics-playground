@@ -5,7 +5,7 @@ class: 9
 strand: motion-and-forces
 level: 3
 ncert:
-  textbook: Exploration
+  textbook: "Exploration"
   chapter: 6
   chapterTitle: "How Forces Affect Motion"
   activity: ""

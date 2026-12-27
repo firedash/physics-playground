@@ -5,7 +5,7 @@ class: 9
 strand: motion-and-forces
 level: 3
 ncert:
-  textbook: Exploration
+  textbook: "Exploration"
   chapter: 4
   chapterTitle: "Describing Motion Around Us"
   activity: ""
