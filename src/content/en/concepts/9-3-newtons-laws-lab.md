@@ -30,7 +30,7 @@ tryThis:
   - "Second law: pull with 4 N, then drop the force to 0 while the cart is moving. Does the graph fall?"
   - "Third law: make skater B much heavier. Compare the two force arrows, then the two speeds."
 challenges:
-  - { id: never-stops, text: "First law: push the puck once and get it past 40 m without losing any speed", hint: "What is slowing the puck down? Take it away completely, then press Start again." }
+  - { id: never-stops, text: "First law: push the puck at 10 m/s and get it past 40 m without losing any speed", hint: "What is slowing the puck down? Take it away completely, then press Start again." }
   - { id: six-in-three, text: "Second law: take a 2 kg cart from rest to 6 m/s in exactly 3 s", hint: "How much speed must it gain each second? Then use F = ma. The ring on the graph marks the spot." }
   - { id: two-skaters, text: "Third law: one skater is 40 kg, the other 60 kg. Drag both markers to the speeds you predict, then press Push off", hint: "Each skater feels the push for 0.5 s. Find a = F ÷ m for each, then v = at." }
   - { id: sticky-guess, text: "Momentum: for a sticky collision, drag the marker to the final speed you predict, then press Collide", hint: "Add up the momentum before. Afterwards the same momentum is shared by both masses moving together." }

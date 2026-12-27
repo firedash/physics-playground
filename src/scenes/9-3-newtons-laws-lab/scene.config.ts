@@ -126,7 +126,7 @@ export default defineScene<P, S>({
     stick: { params: { view: 'momentum', kind: 'sticky' }, setup: (s) => void (s.go = true), until: (s) => s.hit && s.t > s.hitAt + 0.5 },
   },
   challenges: {
-    'never-stops': (s, p) => puck(p) && s.pure && p.mu === 0 && s.car.x >= 40,
+    'never-stops': (s, p) => puck(p) && s.pure && p.u === 10 && p.mu === 0 && s.car.x >= 40,
     'six-in-three': (s, p) => second(p) && s.pure && p.m === 2 && s.log.some((q) => Math.abs(q[0] - 3) < 0.03 && Math.abs(q[1] - 6) <= 0.1),
     'two-skaters': (s, p) =>
       third(p) && s.go && s.t > 0.55 && Math.min(p.ma, p.mb) === 40 && Math.max(p.ma, p.mb) === 60 && near(s.guess.a, -s.a.v) && near(s.guess.b, s.b.v),

@@ -102,5 +102,5 @@ strings:
 **Area is displacement.** Velocity × time gives displacement, and that is the area under the velocity line. For steady acceleration the area is a rectangle, $ut$, and a triangle, $\tfrac{1}{2}at^2$. Together they give $s = ut + \tfrac{1}{2}at^2$.
 [Show me the area](#show:area)
 
-**There and back.** Distance adds up every step you take. Displacement only asks how far you are from the start, and in which direction. A walker who goes out 12 m and returns has walked 24 m, but the displacement is zero.
+**There and back.** Distance adds up every step you take. Displacement only asks how far you are from the start, and in which direction. A walker who goes out 10 m and returns has walked 20 m, but the displacement is zero.
 [Show me the walker](#show:there-and-back)

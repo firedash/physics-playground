@@ -13,7 +13,7 @@ No air resistance. The ball is treated as sliding without friction, so its rolli
 ## Challenges
 | id | Detected when |
 | --- | --- |
-| never-stops | One slide with μ = 0 throughout passes 40 m |
+| never-stops | One slide at 10 m/s with μ = 0 throughout passes 40 m |
 | six-in-three | m = 2 kg, one steady pull from rest, v = 6.0 ± 0.1 m/s at 3 s (only 4 N fits) |
 | two-skaters | 40 kg and 60 kg, both markers within 0.1 m/s when Push off is pressed |
 | sticky-guess | Sticky collision, marker within 0.1 m/s of the final speed when Collide is pressed, final speed above 0.3 m/s |

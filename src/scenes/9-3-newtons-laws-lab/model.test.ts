@@ -67,7 +67,7 @@ describe('Newton’s laws lab', () => {
   });
 
   it('every challenge can be won', () => {
-    const ice = start({ mu: 0 });
+    const ice = start({ mu: 0, u: 10 });
     ice.action('again');
     expect(ice.run(8).done.has('never-stops')).toBe(true);
 

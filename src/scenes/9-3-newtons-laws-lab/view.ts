@@ -196,7 +196,7 @@ function skaters(g: Pen, s: S, p: P, v: ViewInfo): void {
     g.rect(Math.min(at(0), at(2)), 216, 144, 20, { fill: C.paper, color: C.line, width: 1 });
     if (sp > 0) g.rect(Math.min(at(0), at(sp)), 216, sp * 72, 20, { fill: side === 'a' ? M : N, hatch: side === 'b' ? 'rgba(255,255,255,.45)' : undefined });
     for (const q of [0, 1, 2]) g.text(at(q), 209, `${q}`, { size: 10, align: 'center', color: C.soft });
-    if (s.go && s.t > PUSH_TIME) g.text(at(2) + (side === 'a' ? 4 : -4), 226, `${fmt(sp, 2)} m/s`, { size: 11, weight: 'bold', align: side === 'a' ? 'left' : 'right', bg: 'rgba(255,255,255,.85)' });
+    if (s.go && s.t > PUSH_TIME) g.text(side === 'a' ? 10 : 350, 194, `${fmt(sp, 2)} m/s`, { size: 12, weight: 'bold', align: side === 'a' ? 'left' : 'right', color: side === 'a' ? M : '#9a5f00' });
     marker(g, at(p[side === 'a' ? 'ga' : 'gb']), GUESS_Y, `${fmt(p[side === 'a' ? 'ga' : 'gb'], 2)}`, 214);
   }
   g.text(180, 226, 'A | B', { size: 10, align: 'center', weight: 'bold' });

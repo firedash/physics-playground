@@ -98,10 +98,10 @@ export default defineScene<P, S>({
   },
   presets: {
     steady: { params: { slope: true }, run: 9 },
-    slowing: { params: { u: 20, a: -2, slope: true }, run: 6 },
+    slowing: { params: { u: 18, a: -2, slope: true }, run: 6 },
     speeding: { params: { u: 2, a: 1.5, slope: true }, run: 8 },
     area: { params: { u: 5, a: 1, area: true }, run: 10 },
-    'there-and-back': { params: { view: 'walk', out: 12, back: 12 }, until: (s) => s.over },
+    'there-and-back': { params: { view: 'walk', out: 10, back: 10 }, until: (s) => s.over },
   },
   challenges: {
     'match-four': (s) => Object.keys(TARGETS).every((k) => s.matchedAll[k]),
