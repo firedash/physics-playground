@@ -120,5 +120,6 @@
   "teacher.activity": "Textbook activity",
   "404.title": "This page is not here",
   "404.text": "The address may have changed. All scenes are on the home page.",
-  "offline.text": "You are offline and this page has not been saved on this device. Open it once with internet and it will work offline after that."
+  "offline.text": "You are offline and this page has not been saved on this device. Open it once with internet and it will work offline after that.",
+  "offline.title": "This page is not saved yet"
 }

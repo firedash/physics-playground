@@ -4,8 +4,7 @@ const ROOT = new URL(self.registration.scope).pathname;
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  // The not-found page doubles as the "not saved yet" page.
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([ROOT, `${ROOT}404.html`])).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([ROOT, `${ROOT}not-saved/`])).catch(() => {}));
 });
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
@@ -46,7 +45,7 @@ self.addEventListener('fetch', (e) => {
       const hit = await saved(request);
       if (!hit) {
         return fresh.catch(async (err) => {
-          const fallback = request.mode === 'navigate' && (await caches.match(`${ROOT}404.html`));
+          const fallback = request.mode === 'navigate' && (await caches.match(`${ROOT}not-saved/`));
           if (fallback) return fallback;
           throw err;
         });

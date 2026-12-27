@@ -1,0 +1,20 @@
+---
+// Shown by the service worker when a page is opened offline and has not been saved.
+import Base from '../layouts/Base.astro';
+import { languages, url, useUi } from '../lib/content';
+const lang = languages[0].code;
+---
+<Base lang={lang} title={useUi(lang)('offline.title')} page="listing">
+  <div class="wrap">
+    {languages.map(({ code }) => {
+      const u = useUi(code);
+      return (
+        <section lang={code}>
+          <h1>{u('offline.title')}</h1>
+          <p>{u('offline.text')}</p>
+          <p><a class="btn" href={url(code)}>{u('nav.home')}</a></p>
+        </section>
+      );
+    })}
+  </div>
+</Base>

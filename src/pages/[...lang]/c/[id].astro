@@ -106,7 +106,7 @@ const t = c.exitTicket.transfer;
         <ol>
           {c.challenges.map((g) => (
             <li data-goal={g.id}>
-              <span class="star" role="img" aria-hidden="false" aria-label=""></span>
+              <span class="star"><span class="vh"></span></span>
               <div>
                 <p lang={text}>{g.text}</p>
                 <details><summary>{u('goal.hint')}</summary><p lang={text}>{g.hint}</p></details>

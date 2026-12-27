@@ -6,13 +6,7 @@ const u = useUi(defaultLang);
 <Base lang={defaultLang} title={u('404.title')} page="listing">
   <div class="wrap">
     <h1>{u('404.title')}</h1>
-    <p id="why" data-offline={u('offline.text')}>{u('404.text')}</p>
+    <p>{u('404.text')}</p>
     <p><a class="btn" href={url(defaultLang)}>{u('nav.home')}</a></p>
   </div>
-  <script>
-    if (!navigator.onLine) {
-      const p = document.getElementById('why')!;
-      p.textContent = p.dataset.offline!;
-    }
-  </script>
 </Base>

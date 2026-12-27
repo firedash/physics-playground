@@ -259,7 +259,7 @@ export class PhysicsLab extends HTMLElement {
     this.won.add(id);
     const li = this.$(`[data-goal="${id}"]`);
     li.classList.add('won');
-    li.querySelector('.star')!.setAttribute('aria-label', this.ui('goal.star'));
+    li.querySelector('.star .vh')!.textContent = this.ui('goal.star');
     this.$('.goal').hidden = true;
     this.toast(`★ ${this.data.goals.find((g) => g.id === id)!.text}`);
     const best = store.get<Record<string, string[]>>('stars', {});
