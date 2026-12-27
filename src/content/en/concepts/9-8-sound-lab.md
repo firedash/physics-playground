@@ -5,7 +5,7 @@ class: 9
 strand: sound
 level: 3
 ncert:
-  textbook: Exploration
+  textbook: "Exploration"
   chapter: 10
   chapterTitle: "Sound Waves: Characteristics and Applications"
   activity: ""
