@@ -5,6 +5,7 @@ import { Pen } from '../../src/kit/pen';
 import type { Control, Scene, ViewInfo } from '../../src/kit/types';
 import type { Runner } from '../../src/kit/runner';
 import { fakeCanvas, headless } from './headless';
+import curriculum from '../../src/content/curriculum.json';
 
 /** Rules every scene and concept file must keep. Run one with: npx vitest run contract -t 7-3 */
 const scenes = import.meta.glob<{ default: Scene }>('../../src/scenes/*/scene.config.ts', { eager: true });
@@ -163,6 +164,25 @@ describe.each(conceptIds)('%s', (id) => {
         const vars = (s: string) => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
         expect(vars(other.strings[k]), `${code} ${k}`).toEqual(vars(v));
       }
+    }
+  });
+});
+
+describe('the curriculum list', () => {
+  const listed = curriculum.classes.flatMap((k) =>
+    k.chapters.flatMap((ch) => ch.concepts.map((id) => ({ id, class: k.class, textbook: k.textbook, chapter: ch.chapter, chapterTitle: ch.title }))),
+  );
+
+  it('has a page for every concept, and no page that is not listed', () => {
+    expect(listed.map((x) => x.id).filter((id) => !conceptIds.includes(id)), 'listed without a page').toEqual([]);
+    expect(conceptIds.filter((id) => !listed.some((x) => x.id === id)), 'page not listed').toEqual([]);
+  });
+
+  it('agrees with each page about the class and chapter', () => {
+    for (const x of listed) {
+      if (!conceptIds.includes(x.id)) continue;
+      const c = getConcept(x.id);
+      expect({ id: c.id, class: c.class, ...c.ncert }).toMatchObject(x);
     }
   });
 });
