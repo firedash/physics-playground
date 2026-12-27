@@ -6,9 +6,9 @@ export const siteConfig = {
 
   feedback: {
     /** Web app address from Apps Script. Leave blank to keep answers on the student's device. */
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbz11krNk90tOvRYbKuds_h8u_8PMut7Y6k48KvDpAAjtvJG-6EnNMPmzu4X7igYDaGFWg/exec',
     /** Same value as WRITE_KEY in backend/apps-script/Code.gs. It is visible to anyone, so it is not a password. */
-    key: '',
+    key: '39d3ceb11fd3b3d5',
     /**
      * 'on-send'    nothing leaves the device until the student taps Send
      * 'class-code' also sends anonymous usage for every session on a device that has a class code
