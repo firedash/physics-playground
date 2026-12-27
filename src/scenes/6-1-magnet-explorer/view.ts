@@ -66,7 +66,11 @@ function cut(g: Pen, s: S, p: P, v: ViewInfo): void {
     const [c, n] = [Math.cos(d.a) * 3.4, Math.sin(d.a) * 3.4];
     g.line(d.x - c, d.y - n, d.x + c, d.y + n, { color: '#3a4152', width: 1.15, alpha: 0.4 + 0.6 * d.k });
   }
-  for (const q of s.pieces) barMagnet(g, q.x, CUT_Y, q.len, CUT_W, s.flipped ? Math.PI : 0);
+  for (const q of s.pieces) {
+    const small = q.len < 50;
+    barMagnet(g, q.x, CUT_Y, q.len, CUT_W, s.flipped ? Math.PI : 0, small ? { n: '', s: '' } : {});
+    if (small) for (const e of [1, -1]) g.text(q.x + e * q.len * 0.25, CUT_Y, (e > 0) !== s.flipped ? 'N' : 'S', { size: Math.min(12, q.len * 0.38), align: 'center', weight: 'bold', color: C.paper });
+  }
   g.rect(0, 222, 360, H - 222, { fill: '#e7d9c2' });
   g.line(0, 222, 360, 222, { color: C.woodDark, width: 1.5 });
   g.text(348, 270, v.t(s.cuts === 0 ? 'cutHint' : s.cuts < 4 ? 'cutMore' : 'cutEnd'), { size: 12.5, align: 'right', wrap: 224 });

@@ -81,6 +81,13 @@ describe('magnet explorer', () => {
     }
   });
 
+  it('the "other metals" preset tests the foil and the key and moves neither', () => {
+    const r = headless(scene);
+    r.preset('metals');
+    expect(r.s.items.filter((i) => i.tested).map((i) => i.id)).toEqual(['foil', 'key']);
+    expect(r.s.items.every((i) => i.slot === null)).toBe(true);
+  });
+
   it('every challenge can be won', () => {
     const r = headless(scene);
     ITEMS.forEach((_, i) => i < 9 && test(r, i));

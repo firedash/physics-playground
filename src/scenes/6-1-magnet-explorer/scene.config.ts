@@ -80,7 +80,7 @@ export default defineScene<P, S>({
   },
   presets: {
     iron: { setup: hold(98, 108), run: 1.5 },
-    metals: { setup: hold(144, 114), run: 1.5 },
+    metals: { setup: hold(146, 116), run: 1.5 },
     glass: { params: { view: 'through' }, setup: (s) => (s.over.ty = 200), until: (s) => s.clip.t > 0.2 },
     ends: { params: { view: 'cut' }, run: 2 },
     halves: { params: { view: 'cut' }, setup: (s) => cutPiece(s, 0), run: 2.2 },
