@@ -30,7 +30,7 @@ tryThis:
   - "Hollow out the clay a little at a time. When does it start to float?"
   - "Carry the crate to all four worlds. Which balance changes its reading?"
 challenges:
-  - { id: five-marbles, text: "Make a clay boat that carries five marbles", hint: "The blue bar shows the most water your boat can push aside. It must be longer than the bar for the weight." }
+  - { id: five-marbles, text: "Make a clay boat that carries five marbles", hint: "The blue bar shows the most water your boat can push aside. It must be longer than the bar for the mass." }
   - { id: egg, text: "Make the egg float without touching it", hint: "Let it sink in plain water first. What could you change about the water?" }
   - id: sixth
     text: "Find the world where the spring balance reads about one-sixth of its Earth reading"
@@ -84,7 +84,8 @@ strings:
   flooded: Water got in
   boat: Same clay every time
   carrying: "Carrying {n} marbles"
-  row.weight: Weight of clay and marbles
+  in: "Liquid:"
+  row.weight: Mass of clay and marbles
   row.most: Most liquid it can push aside
   spring: Spring balance
   beam: Beam balance
@@ -93,7 +94,8 @@ strings:
   less: Crate has less
   r.weight: Weight
   r.mass: Mass
-  say.floats: "{what}. Liquid: {liquid}. Weight {w} N down, upward push {u} N. It is at the surface or moving through the liquid."
+  say.floats: "{what}. Liquid: {liquid}. Weight {w} N down, upward push {u} N. It floats at rest."
+  say.moving: "{what}. Liquid: {liquid}. Weight {w} N down, upward push {u} N. It is still moving."
   say.sunk: "{what}. Liquid: {liquid}. It lies on the bottom. Weight {w} N down, upward push only {u} N."
   say.flooded: "{what}. Liquid: {liquid}. Water came over the rim and the boat sank. Weight {w} N down, upward push {u} N."
   say.worlds: "{world}. The spring balance reads {n} N. The mass of the crate is {m} kg, the same on every world."

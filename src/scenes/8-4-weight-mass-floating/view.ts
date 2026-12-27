@@ -5,7 +5,7 @@ import type { Pen } from '../../kit/pen';
 import { bars } from '../../kit/plot';
 import { crate, spring } from '../../kit/sprites';
 import type { ViewInfo } from '../../kit/types';
-import { forces, G, hull, MARBLE, sunk, TANKS, thing, type P, type S } from './model';
+import { forces, G, hollow as isHollow, hull, MARBLE, sunk, TANKS, thing, type P, type S } from './model';
 
 export const H = 340;
 const LIQUID: Record<string, string> = { water: '#a9d3ef', salt: '#8fc9d8', oil: '#f0dd8f' };
@@ -56,7 +56,7 @@ function tank(g: Pen, s: S, p: P, v: ViewInfo): void {
   g.text(x, 20, t(`c.item.${p.item}`), { size: 15, weight: 'bold' });
   const word = sunk(s) ? 'sinks' : s.t < 1.5 ? 'wait' : 'floats';
   g.text(x + w, 24, t(word), { size: 17, align: 'right', weight: 'bold', color: word === 'sinks' ? C.red : C.blue });
-  g.text(x + w - 8, floor - 11, t(`c.liquid.${p.liquid}`), { size: 11, align: 'right' });
+  g.text(x, floor + 50, `${t('in')} ${t(`c.liquid.${p.liquid}`)}`, { size: 11, color: C.soft });
   // How heavy equal amounts are
   g.text(310, 76, t('equal'), { size: 11, align: 'center', weight: 'bold', wrap: 92 });
   const d = DENSITY[p.item];
@@ -88,7 +88,7 @@ function clay(g: Pen, s: S, p: P, v: ViewInfo): void {
   const half = (b.w / 2) * k;
   const top = base - b.h * k;
   const wall = b.wall * k;
-  const hollow = b.w - 2 * b.wall > 0.6;
+  const hollow = isHollow(p.shape);
   const inside = Math.max(half - wall, 0);
   const floorIn = hollow ? base - wall : top;
   tankBox(g, x, floor, w, 46, surface, p.liquid, () => {});

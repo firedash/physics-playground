@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { guess, open } from './helpers';
+import { guess, ids, open } from './helpers';
 
-test.describe.configure({ mode: 'serial' });
-/** Heaviest scenes, on a processor slowed four times, as on a low-end phone. */
-for (const id of ['9-5-energy-park', '8-6-particle-zoom', '10-7-magnetic-field-explorer']) {
+test.describe.configure({ mode: 'default' });
+/** Every scene, on a processor slowed four times, as on a low-end phone. */
+for (const id of ids) {
   test(`${id} holds 30 frames a second with the processor slowed 4×`, async ({ page }) => {
     await open(page, id);
     await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -23,6 +23,7 @@ for (const id of ['9-5-energy-park', '8-6-particle-zoom', '10-7-magnetic-field-e
       }
       return times.sort((a, b) => a - b)[30];
     });
+    console.log(`${id} ${ms.toFixed(1)} ms a frame`);
     expect(ms).toBeLessThan(33);
   });
 }

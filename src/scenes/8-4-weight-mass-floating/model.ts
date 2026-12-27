@@ -56,6 +56,12 @@ export function hull(shape: number) {
 }
 
 /** What is in the tank now: mass (g), volume (cm³) and height (cm). */
+/** Thin enough walls and a wide enough middle to hold anything: a boat, not a lump. */
+export const hollow = (shape: number): boolean => {
+  const b = hull(shape);
+  return b.w - 2 * b.wall > 0.6;
+};
+
 export function thing(p: P, flooded = false) {
   if (p.view === 'clay') {
     const b = hull(p.shape);

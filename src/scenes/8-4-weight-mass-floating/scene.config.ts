@@ -2,7 +2,7 @@ import { DENSITY } from '../../engines/fluids-heat/float';
 import { fmt } from '../../kit/format';
 import { C } from '../../kit/palette';
 import { defineScene } from '../../kit/types';
-import { forces, G, init, steady, step, sunk, weight, type P, type S } from './model';
+import { forces, G, hollow, init, steady, step, sunk, weight, type P, type S } from './model';
 import { draw, H } from './view';
 
 const is = (view: string) => (p: P) => p.view === view;
@@ -43,7 +43,7 @@ export default defineScene<P, S>({
     if (p.view === 'worlds') return t('say.worlds', { world: t(`c.world.${p.world}`), n: fmt(s.pull, 0), m: p.mass });
     const f = forces(s, p);
     const v = { what: t(p.view === 'clay' ? (p.marbles ? 'carrying' : 'boat') : `c.item.${p.item}`, { n: p.marbles }), liquid: t(`c.liquid.${p.liquid}`), w: fmt(f.weight, 2), u: fmt(f.push, 2) };
-    return t(s.flooded ? 'say.flooded' : sunk(s) ? 'say.sunk' : 'say.floats', v);
+    return t(s.flooded && hollow(p.shape) ? 'say.flooded' : sunk(s) || s.flooded ? 'say.sunk' : Math.abs(s.body.v) < 0.5 && s.t > 1 ? 'say.floats' : 'say.moving', v);
   },
   presets: {
     'heavy-floats': { params: { size: 14 }, run: 5 },

@@ -18,7 +18,7 @@ export default defineScene<P, S>({
     { type: 'range', key: 'f', min: 10, max: 25, step: 1, unit: 'cm', when: (p) => p.el !== 'mystery' },
     { type: 'choice', key: 'card', options: ['none', 'top', 'bottom'], when: isLens },
     { type: 'switch', key: 'screen' },
-    { type: 'button', key: 'save' },
+    { type: 'button', key: 'save', still: true },
     { type: 'switch', key: 'third', overlay: true },
     { type: 'switch', key: 'many', overlay: true },
   ],

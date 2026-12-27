@@ -20,7 +20,7 @@ export default defineScene<P, S>({
   controls: [
     { type: 'switch', key: 'inside', when: inView('magnet') },
     { type: 'switch', key: 'flip', when: inView('magnet') },
-    { type: 'button', key: 'clear', when: inView('magnet') },
+    { type: 'button', key: 'clear', still: true, when: inView('magnet') },
     { type: 'switch', key: 'on', when: inView('wire') },
     { type: 'range', key: 'current', min: 0, max: 5, step: 0.5, unit: 'A', when: inView('wire', 'loop', 'solenoid') },
     { type: 'range', key: 'turns', min: 1, max: 10, step: 1, when: inView('loop') },
