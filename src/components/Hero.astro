@@ -1,0 +1,94 @@
+---
+import { conceptIds, url, useUi } from '../lib/content';
+import type { Lang } from '../../site.config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = useUi(lang);
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>{u('site.tagline')}</h1>
+      <p class="lead">{u('home.lead', { n: conceptIds.length })}</p>
+    </div>
+    <div class="hero-try" id="hero" data-right={u('hero.right')} data-wrong={u('hero.wrong')}>
+      <svg viewBox="0 0 360 190" role="img" aria-label={u('hero.alt')}>
+        <line x1="8" y1="62" x2="352" y2="62" stroke="#ffb81c" stroke-width="2" stroke-dasharray="7 6" />
+        <path d="M20 22 C70 190 130 178 180 178 S290 190 340 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+        <circle r="10" cx="0" cy="0" fill="#ffb81c" transform="translate(42 57)" id="hero-ball" />
+      </svg>
+      <p id="hero-q">{u('hero.q')}</p>
+      <div class="hero-picks" role="group" aria-labelledby="hero-q">
+        <button type="button" data-pick="lower">{u('hero.lower')}</button>
+        <button type="button" data-pick="same">{u('hero.same')}</button>
+        <button type="button" data-pick="higher">{u('hero.higher')}</button>
+      </div>
+      <p class="hero-say" role="status"></p>
+      <a class="hero-go" href={url(lang, 'c/9-5-energy-park')} hidden>{u('hero.go')}</a>
+    </div>
+  </div>
+</section>
+<script>
+  const box = document.getElementById('hero')!;
+  const track = box.querySelector('path')!;
+  const ball = box.querySelector('#hero-ball')!;
+  const total = track.getTotalLength();
+  // Lift the ball off the line by its radius, along the inside of the track.
+  const at = (s: number) => {
+    const a = track.getPointAtLength(Math.max(0, s - 1));
+    const b = track.getPointAtLength(Math.min(total, s + 1));
+    const d = Math.hypot(b.x - a.x, b.y - a.y);
+    return { x: (a.x + b.x) / 2 + ((b.y - a.y) / d) * 12, y: (a.y + b.y) / 2 - ((b.x - a.x) / d) * 12 };
+  };
+  const LINE = 62;
+  let start = 0;
+  while (at(start).y < LINE) start += 0.5;
+  const place = (s: number) => {
+    const p = at(s);
+    ball.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+  };
+  place(start);
+  let raf = 0;
+  function run(done: () => void) {
+    cancelAnimationFrame(raf);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      place(total - start);
+      return done();
+    }
+    let s = start;
+    let v = 0;
+    let then = performance.now();
+    let told = false;
+    const G = 520;
+    const frame = (now: number) => {
+      let dt = Math.min((now - then) / 1000, 0.05);
+      then = now;
+      for (; dt > 0; dt -= 1 / 480) {
+        const slope = (at(s + 1).y - at(s - 1).y) / 2;
+        v += G * slope * (1 / 480);
+        s += v * (1 / 480);
+        if (v < 0 && s > total / 2 && !told) {
+          told = true;
+          done();
+        }
+        if (s < start) {
+          s = start;
+          v = 0;
+        }
+      }
+      place(s);
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', () => (then = performance.now()));
+  }
+  box.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) =>
+    b.addEventListener('click', () => {
+      box.querySelectorAll('[data-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      run(() => {
+        box.querySelector('.hero-say')!.textContent = b.dataset.pick === 'same' ? box.dataset.right! : box.dataset.wrong!;
+        box.querySelector<HTMLElement>('.hero-go')!.hidden = false;
+      });
+    }),
+  );
+</script>

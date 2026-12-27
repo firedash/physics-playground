@@ -1,0 +1,22 @@
+---
+import { asset, getConcept, isTranslated, url, useUi } from '../lib/content';
+import type { Lang } from '../../site.config';
+interface Props { id: string; lang: Lang; level?: 'h3' | 'h4' }
+const { id, lang, level: H = 'h3' } = Astro.props;
+const c = getConcept(id, lang);
+const u = useUi(lang);
+const total = c.challenges.length;
+const textLang = isTranslated(id, lang) ? undefined : 'en';
+---
+<li class="card">
+  <img src={asset(`stills/${id}.webp`)} alt="" width="360" height="225" loading="lazy" decoding="async" />
+  <div class="card-text">
+    <H lang={textLang}><a href={url(lang, `c/${id}`)}>{c.title}</a></H>
+    <p lang={textLang}>{c.bigQuestion}</p>
+    <p class="tags">
+      <span class="stars" role="img" hidden data-stars={id} data-total={total} data-text={u('card.stars', { total, n: '{n}' })}></span>
+      {c.optional && <span class="tag">{u('card.optional')}</span>}
+      {textLang && <span class="tag">{u('card.english')}</span>}
+    </p>
+  </div>
+</li>

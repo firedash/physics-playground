@@ -1,0 +1,178 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { conceptIds, getConcept, isTranslated, neighbours, uiStrings, url, useUi } from '../../../lib/content';
+import { langPaths } from '../../../lib/paths';
+import { renderBody, renderInline } from '../../../lib/markdown';
+import { siteConfig } from '../../../../site.config';
+import type { LabData } from '../../../kit/lab';
+
+export const getStaticPaths = () => langPaths().flatMap((l) => conceptIds.map((id) => ({ params: { ...l.params, id }, props: l.props })));
+const { lang } = Astro.props;
+const id = Astro.params.id!;
+const c = getConcept(id, lang);
+const u = useUi(lang);
+const { prev, next } = neighbours(id);
+const text = isTranslated(id, lang) ? undefined : 'en';
+const clientKeys = /^(stage\.(play|pause|error)|teacher\.(freeze|unfreeze)|predict\.|goal\.|ticket\.(left|sent|queued|kept|failed)|result\.)/;
+const data: LabData = {
+  id,
+  version: c.version,
+  klass: c.class,
+  lang,
+  strings: c.strings,
+  ui: Object.fromEntries(Object.entries(uiStrings(lang)).filter(([k]) => clientKeys.test(k))),
+  predict: c.predict,
+  goals: c.challenges,
+  transfer: c.exitTicket.transfer,
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const t = c.exitTicket.transfer;
+---
+<Base lang={lang} title={c.title} description={c.bigQuestion} path={`c/${id}`} page="concept">
+  <script type="application/json" id="lab-data" is:inline set:html={json}></script>
+  <physics-lab data-concept={id}>
+    <header class="ask-head">
+      <p class="crumb">
+        <a href={url(lang, `class/${c.class}`)}>{u('class.name', { n: c.class })}</a>
+        <a href={url(lang, `strand/${c.strand}`)}>{u(`strand.${c.strand}`)}</a>
+        <span class="teacher-only badge">{u('teacher.badge')}</span>
+      </p>
+      {text && <p class="notice">{u('page.untranslated')}</p>}
+      <h1 lang={text}>{c.title}</h1>
+      <p class="big" lang={text}>{c.bigQuestion}</p>
+    </header>
+
+    <div class="scene-col">
+      <div class="views" role="group" aria-label={u('stage.views')} lang={text}></div>
+      <div class="stage"><p class="lock"><span class="student-only">{u('stage.locked')}</span><span class="teacher-only">{u('stage.lockedTeacher')}</span></p></div>
+      <p class="goal" hidden lang={text}></p>
+      <fieldset class="gate bar" disabled>
+        <legend class="vh">{u('stage.bar')}</legend>
+        <button type="button" class="btn main" data-do="play" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-play" d="M4 2l10 6-10 6z"/><path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span class="word">{u('stage.play')}</span></button>
+        <button type="button" class="btn" data-do="step">{u('stage.step')}</button>
+        <button type="button" class="btn" data-do="reset">{u('stage.reset')}</button>
+        <button type="button" class="btn teacher-only freeze" data-do="freeze">{u('teacher.freeze')}</button>
+        <label class="chip-switch"><input type="checkbox" role="switch" data-do="slow" /><span>{u('stage.slow')}</span></label>
+        <label class="chip-switch"><input type="checkbox" role="switch" data-do="numbers" /><span>{u('stage.numbers')}</span></label>
+      </fieldset>
+      <dl class="readouts" hidden lang={text}></dl>
+      <div class="formulas" hidden></div>
+      <p class="vh">{u('stage.now')} <span class="status" lang={text}></span></p>
+      <p class="live vh" aria-live="polite" lang={text}></p>
+      <noscript><p class="notice">{u('page.noscript')}</p></noscript>
+    </div>
+
+    <div class="flow">
+      <section class="part predict" aria-labelledby="p-predict">
+        <h2 id="p-predict">{u('part.predict')}</h2>
+        <div class="student-only">
+          <fieldset lang={text}>
+            <legend>{c.predict.question}</legend>
+            {c.predict.options.map((o) => <label class="option"><input type="radio" name="guess" value={o.tag} /><span>{o.text}</span></label>)}
+          </fieldset>
+          <p class="say" role="status"></p>
+        </div>
+        <div class="teacher-only" lang={text}>
+          <p class="q">{c.predict.question}</p>
+          <p class="hint">{u('teacher.tally')}</p>
+          {c.predict.options.map((o) => (
+            <div class="tally"><span>{o.text}</span>
+              <button type="button" data-add="-1" aria-label={u('teacher.less', { text: o.text })}>−</button><output>0</output><button type="button" data-add="1" aria-label={u('teacher.more', { text: o.text })}>+</button>
+            </div>
+          ))}
+          <button type="button" class="btn main" data-do="start">{u('teacher.start')}</button>
+        </div>
+      </section>
+
+      <section class="part play" aria-labelledby="p-play">
+        <h2 id="p-play">{u('part.play')}</h2>
+        <fieldset class="gate" disabled lang={text}>
+          <legend class="vh">{u('stage.controls')}</legend>
+          <div class="controls"></div>
+          <div class="chips" role="group" aria-label={u('stage.overlays')}></div>
+        </fieldset>
+        <h3>{u('part.try')}</h3>
+        <ol class="try" lang={text}>{c.tryThis.map((x) => <li set:html={renderInline(x)} />)}</ol>
+      </section>
+
+      <section class="part explain" aria-labelledby="p-explain">
+        <h2 id="p-explain">{u('part.explain')}</h2>
+        <div class="prose" lang={text} set:html={renderBody(c.body)} />
+        <details class="simple"><summary>{u('page.simplified')}</summary><p lang={text}>{c.simplified}</p></details>
+      </section>
+
+      <section class="part challenges" aria-labelledby="p-challenge">
+        <h2 id="p-challenge">{u('part.challenge')}</h2>
+        <ol>
+          {c.challenges.map((g) => (
+            <li data-goal={g.id}>
+              <span class="star" role="img" aria-hidden="false" aria-label=""></span>
+              <div>
+                <p lang={text}>{g.text}</p>
+                <details><summary>{u('goal.hint')}</summary><p lang={text}>{g.hint}</p></details>
+                <button type="button" class="to-scene" data-do="try">{u('goal.try')}</button>
+                <div class="slot" lang={text}></div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="part ticket student-only" aria-labelledby="p-check">
+        <h2 id="p-check">{u('part.check')}</h2>
+        <p class="hint">{u(siteConfig.feedback.endpoint ? 'ticket.intro' : 'ticket.introLocal')}</p>
+        <form>
+          <fieldset lang={text}>
+            <legend><small>{u('ticket.again')}</small> {c.predict.question}</legend>
+            {c.predict.options.map((o) => <label class="option"><input type="radio" name="after" value={o.tag} /><span>{o.text}</span></label>)}
+          </fieldset>
+          <fieldset lang={text}>
+            <legend><small>{u('ticket.new')}</small> {t.question}</legend>
+            {t.options.map((o, i) => <label class="option"><input type="radio" name="transfer" value={i} /><span>{o}</span></label>)}
+          </fieldset>
+          <fieldset>
+            <legend>{u('ticket.confidence')}</legend>
+            {[1, 2, 3].map((n) => <label class="option"><input type="radio" name="confidence" value={n} /><span>{u(`ticket.c${n}`)}</span></label>)}
+          </fieldset>
+          {(['learned', 'confused'] as const).map((k) => (
+            <div class="write">
+              <label for={k}>{u(`ticket.${k}`)}</label>
+              <textarea id={k} name={k} maxlength="280" rows="3" aria-describedby={`${k}-note`}></textarea>
+              <p class="hint" id={`${k}-note`}>{u('ticket.noname')} <span data-left={k}>{u('ticket.left', { n: 280 })}</span></p>
+            </div>
+          ))}
+          <div class="write">
+            <label for="class_code">{u('ticket.class')}</label>
+            <input id="class_code" name="class_code" maxlength="12" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn main">{u(siteConfig.feedback.endpoint ? 'ticket.send' : 'ticket.finish')}</button>
+        </form>
+        <div class="result" tabindex="-1" role="status" lang={text}></div>
+      </section>
+
+      <section class="part teacher-only" aria-labelledby="p-notes">
+        <h2 id="p-notes">{u('teacher.notes')}</h2>
+        <ul lang={text}>{Object.values(c.misconceptions).map((m) => <li>{m}</li>)}</ul>
+        <h2>{u('teacher.discuss')}</h2>
+        <ol lang={text}>{c.discussion.map((q) => <li>{q}</li>)}</ol>
+        {c.ncert.activity && <p>{u('teacher.activity')}: {c.ncert.activity}</p>}
+      </section>
+    </div>
+
+    <button type="button" class="back btn" hidden>{u('stage.back')}</button>
+    <p class="toast" role="status"></p>
+
+    <footer class="page-foot">
+      <p>{c.optional ? u('page.optional') : u('page.ncert', { textbook: c.ncert.textbook, n: c.ncert.chapter, title: c.ncert.chapterTitle })}</p>
+      {c.phet && <p><a href={`https://phet.colorado.edu/en/simulations/${c.phet.slug}`} rel="noopener" target="_blank">{u('page.phet', { title: c.phet.title })}</a></p>}
+      <p><a class="student-only" href="?teacher=1" rel="nofollow">{u('teacher.open')}</a><a class="teacher-only" href={url(lang, `c/${id}`)}>{u('teacher.leave')}</a></p>
+      <nav class="steps" aria-label={u(`strand.${c.strand}`)}>
+        {prev && <a href={url(lang, `c/${prev}`)}><small>{u('page.prev')}</small><span lang={isTranslated(prev, lang) ? undefined : 'en'}>{getConcept(prev, lang).title}</span></a>}
+        {next && <a class="next" href={url(lang, `c/${next}`)}><small>{u('page.next')}</small><span lang={isTranslated(next, lang) ? undefined : 'en'}>{getConcept(next, lang).title}</span></a>}
+      </nav>
+    </footer>
+  </physics-lab>
+  <script>
+    import '../../../kit/lab';
+  </script>
+</Base>

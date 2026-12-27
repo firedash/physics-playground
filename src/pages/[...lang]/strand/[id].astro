@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Card from '../../../components/Card.astro';
+import { conceptIds, curriculum, getConcept, url, useUi } from '../../../lib/content';
+import { langPaths } from '../../../lib/paths';
+export const getStaticPaths = () => langPaths().flatMap((l) => curriculum.strands.map((s) => ({ params: { ...l.params, id: s.id }, props: { ...l.props, strand: s } })));
+const { lang, strand } = Astro.props;
+const u = useUi(lang);
+const ids = strand.concepts.filter((id) => conceptIds.includes(id));
+const classes = [...new Set(ids.map((id) => getConcept(id).class))].sort((a, b) => a - b);
+const name = u(`strand.${strand.id}`);
+---
+<Base lang={lang} title={name} path={`strand/${strand.id}`} page="listing">
+  <div class="wrap">
+    <p class="crumb"><a href={`${url(lang)}#by-strand`}>{u('strand.back')}</a></p>
+    <h1>{name}</h1>
+    {classes.map((n) => (
+      <section aria-labelledby={`cl-${n}`}>
+        <h2 id={`cl-${n}`}>{u('class.name', { n })}</h2>
+        <ul class="cards">{ids.filter((id) => getConcept(id).class === n).map((id) => <Card id={id} lang={lang} />)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>
