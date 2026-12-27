@@ -68,7 +68,7 @@ export default defineScene<P, S>({
   },
   describe(s, p, t) {
     if (p.view === 'bottle') return t(s.caught > 0 ? 'say.caught' : 'say.bottle', { n: fmt(s.level, 0) });
-    if (p.view === 'roof') return t(s.roof.off ? 'say.gone' : 'say.roof', { v: p.wind, a: fmt(lift(p) / 1000, 1), b: fmt(hold(p) / 1000, 1) });
+    if (p.view === 'roof') return t(s.roof.off ? 'say.gone' : lift(p) > hold(p) ? 'say.lifting' : 'say.roof', { v: p.wind, a: fmt(lift(p) / 1000, 1), b: fmt(hold(p) / 1000, 1) });
     if (p.view === 'brick') return t('say.brick', { face: t(`c.face.${p.face}`), f: p.force, d: fmt(s.depth, 1) });
     if (p.scale === 'breeze') return t(lowBy(s) > 0.15 ? 'say.breeze' : 'say.still', { d: fmt(lowBy(s), 1) });
     const w = weather(Math.hypot(s.meter.x, s.meter.y), p);

@@ -53,8 +53,12 @@ function crateView(g: Pen, s: S, p: P, v: ViewInfo, runs: Run[]): void {
   const pl = plot(g, { x: 2, y: 172, w: 272, h: 174 }, { x: [0, 10.4], y: [0, 105], xTick: 2, yTick: 25, yLabel: t('graph.y'), xLabel: t('graph.x'), series: [] });
   const base = pl.Y(0);
   // Earlier pushes stay as outlines: same area, same work.
+  const said: [number, number][] = [];
   for (const [f, d] of runs) if (f !== p.force || d !== p.distance) {
     g.rect(pl.X(0), pl.Y(f), pl.X(d) - pl.X(0), base - pl.Y(f), { color: C.soft, dash: [5, 3], width: 1.4 });
+    // A label that would land on an earlier one is left out
+    if (said.some(([x, y]) => Math.abs(x - pl.X(d)) < 36 && Math.abs(y - pl.Y(f)) < 11)) continue;
+    said.push([pl.X(d), pl.Y(f)]);
     g.text(pl.X(d) - 3, pl.Y(f) + 8, v.numbers ? `${fmt(f * d, 0)} J` : '', { size: 10, align: 'right', color: C.soft });
   }
   const w = pl.X(s.crate.x) - pl.X(0);

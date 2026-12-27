@@ -256,7 +256,7 @@ function roof(g: Pen, s: S, p: P, v: ViewInfo): void {
     g.text(188, wall + 60, t('inside'), { size: 11, align: 'center', weight: 'bold', color: C.blue, bg: 'rgba(255,255,255,.85)' });
     g.text(188, wall - 30 - down, t('outside'), { size: 11, align: 'center', weight: 'bold', color: C.purple, bg: 'rgba(255,255,255,.85)' });
   }
-  g.text(180, 72, t(r.off ? 'gone' : 'holds'), { size: 16, align: 'center', weight: 'bold', color: r.off ? C.red : C.ink, bg: 'rgba(255,255,255,.7)' });
+  g.text(180, 72, t(r.off ? 'gone' : lift(p) > hold(p) ? 'lifting' : 'holds'), { size: 16, align: 'center', weight: 'bold', color: r.off ? C.red : C.ink, bg: 'rgba(255,255,255,.7)' });
   g.rect(0, 270, 360, 70, { fill: C.paper });
   const max = 23000;
   row(g, 290, t('lift'), lift(p) / max, C.blue, { text: v.numbers ? `${fmt(lift(p) / 1000, 1)} kN` : undefined });

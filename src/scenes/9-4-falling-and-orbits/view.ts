@@ -141,12 +141,16 @@ function drawCannon(g: Pen, s: S, p: P, v: ViewInfo, shots: { v: number; path: P
   g.line(mx + 6, my, 352, my, { color: PALE, width: 1, dash: [2, 5] });
   g.text(354, my - 9, t('straight'), { size: 10.5, align: 'right', color: PALE });
 
+  let lastX = -99;
   for (const q of shots) {
     if (q.v === p.v) continue;
     g.path(q.path.map(at), { color: C.yellow, width: 1.2, alpha: 0.55 });
     const [x, y] = at(q.path[q.path.length - 1]);
     g.circle(x, y, 2.4, { fill: C.yellow, alpha: 0.8 });
-    if (x > 14 && x < 346 && Math.abs(q.v - p.v) > 0.25) g.text(x - ((x - cx) / Rpx) * 13, y + ((cy - y) / Rpx) * 13, fmt(q.v, 1), { size: 10, align: 'center', color: C.yellow, bg: 'rgba(10,18,45,.65)' });
+    if (x > 14 && x < 346 && Math.abs(q.v - p.v) > 0.25 && Math.abs(x - lastX) > 20) {
+      lastX = x;
+      g.text(x - ((x - cx) / Rpx) * 13, y + ((cy - y) / Rpx) * 13, fmt(q.v, 1), { size: 10, align: 'center', color: C.yellow, bg: 'rgba(10,18,45,.65)' });
+    }
   }
   g.path(s.path.map(at), { color: C.orange, width: 2.4 });
   const r = Math.hypot(s.ball.x, s.ball.y);

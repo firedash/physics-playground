@@ -99,6 +99,7 @@ strings:
   inside: still air inside
   outside: moving air above
   holds: The roof holds
+  lifting: The roof is lifting
   gone: "The roof is off!"
   lift: Lift by air
   hold: Holding down
@@ -113,6 +114,7 @@ strings:
   say.still: "The field is as cool as the lake. The air hardly moves."
   say.storm: "A cyclone seen from above, with a calm eye. At the wind meter the wind is {v} km/h and the pressure {h} hPa."
   say.roof: "Wind of {v} km/h. The roof holds: lift {a} kN, holding down {b} kN."
+  say.lifting: "Wind of {v} km/h. The roof is starting to lift: lift {a} kN, holding down only {b} kN."
   say.gone: "Wind of {v} km/h has lifted the roof off. Lift {a} kN beat {b} kN holding it down."
 ---
 
