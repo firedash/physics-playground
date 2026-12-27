@@ -59,6 +59,11 @@ describe('pendulum timekeeper', () => {
     expect([step.p.length2, step.p.angle2]).toEqual([60, 15]);
     expect([...step.run(12).done]).toEqual(['in-step']);
 
+    const shown = headless(scene);
+    shown.touched = true;
+    for (const name of Object.keys(scene.presets)) shown.preset(name), shown.run(14);
+    expect(shown.done.size).toBe(0);
+
     const two = headless(scene);
     two.set('length', 95);
     expect(two.run(10).done.size).toBe(0);

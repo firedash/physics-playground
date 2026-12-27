@@ -30,6 +30,8 @@ export interface S {
   watch: { on: boolean; t: number; from: number; done: boolean };
   /** (time, angle A, angle B) in s and degrees, for the race graph. */
   trace: [number, number, number][];
+  /** Set by a “Show me” button, so that watching the answer earns no star. */
+  demo: boolean;
 }
 /** One finished timing of 10 swings. Kept in `mem`, so the list survives a new release. */
 export interface Timing {
@@ -42,7 +44,7 @@ export interface Timing {
 const bob = (angle: number): Bob => ({ th: rad(angle), w: 0, lost: 0, phase: 0 });
 
 export function init(p: P): S {
-  return { t: 0, a: bob(p.angle), b: bob(p.angle2), watch: { on: false, t: 0, from: 0, done: false }, trace: [[0, p.angle, p.angle2]] };
+  return { t: 0, a: bob(p.angle), b: bob(p.angle2), watch: { on: false, t: 0, from: 0, done: false }, trace: [[0, p.angle, p.angle2]], demo: false };
 }
 
 function swing(b: Bob, cm: number, dt: number): void {

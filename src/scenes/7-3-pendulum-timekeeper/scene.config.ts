@@ -7,7 +7,7 @@ import { draw, fromRelease, H, PIVOT_B, pivotA, release, WATCH } from './view';
 const one = (p: P) => p.view === 'one';
 const race = (p: P) => p.view === 'race';
 const BOBS = ['light', 'heavy'];
-// The list of timings lives in `mem`; drawing gets it through the state's own scene run.
+// The list of timings lives in `mem`; the state carries a way to read it for drawing.
 type Run = S & { log: () => any[] };
 
 export default defineScene<P, Run>({
@@ -64,13 +64,13 @@ export default defineScene<P, Run>({
   },
   presets: {
     length: { params: { view: 'race', length: 50, length2: 200, bob2: 'light' }, play: true },
-    bob: { params: { view: 'race', length: 120, length2: 120 }, run: 0, play: true },
+    bob: { params: { view: 'race', length: 120, length2: 120 }, setup: (s) => void (s.demo = true), play: true },
     angle: { params: { view: 'race', length: 120, length2: 120, bob2: 'light', angle: 5, angle2: 20 }, play: true },
-    seconds: { params: { view: 'one', length: 99 }, setup: (s) => tapWatch(s), play: true },
+    seconds: { params: { view: 'one', length: 99 }, setup: (s) => (tapWatch(s), void (s.demo = true)), play: true },
   },
   challenges: {
     'time-ten': (s, p) => one(p) && s.watch.done && p.length === 60,
-    'in-step': (s, p) => race(p) && p.bob !== p.bob2 && Math.min(swings(s.a), swings(s.b)) >= 5 && Math.abs(s.a.phase - s.b.phase) < 0.05 * 2 * Math.PI,
-    'two-seconds': (s, p) => one(p) && Math.abs(periodOf(p.length) - 2) <= 0.02 && swings(s.a) >= 3,
+    'in-step': (s, p) => race(p) && !s.demo && p.bob !== p.bob2 && Math.min(swings(s.a), swings(s.b)) >= 5 && Math.abs(s.a.phase - s.b.phase) < 0.05 * 2 * Math.PI,
+    'two-seconds': (s, p) => one(p) && !s.demo && Math.abs(periodOf(p.length) - 2) <= 0.02 && swings(s.a) >= 3,
   },
 });

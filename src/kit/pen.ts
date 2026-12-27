@@ -42,6 +42,14 @@ export class Pen {
       c.fillStyle = o.fill;
       c.fill();
     }
+    if (o.color) {
+      c.strokeStyle = o.color;
+      c.lineWidth = o.width ?? 1.5;
+      c.setLineDash(o.dash ?? []);
+      c.stroke();
+      c.setLineDash([]);
+    }
+    // Hatching comes last: it replaces the current path.
     if (closed && o.hatch) {
       c.save();
       c.clip();
@@ -54,13 +62,6 @@ export class Pen {
       }
       c.stroke();
       c.restore();
-    }
-    if (o.color) {
-      c.strokeStyle = o.color;
-      c.lineWidth = o.width ?? 1.5;
-      c.setLineDash(o.dash ?? []);
-      c.stroke();
-      c.setLineDash([]);
     }
     c.globalAlpha = a;
   }
