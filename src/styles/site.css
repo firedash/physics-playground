@@ -153,8 +153,8 @@ input[role="switch"]:checked::before { transform: translateX(16px); }
 .readout { display: flex; gap: 8px; align-items: baseline; border-left: 4px solid var(--mark); padding-left: 8px; }
 .readout dt { color: var(--soft); font-size: 0.9375rem; }
 .readout dd { font-weight: 700; font-variant-numeric: tabular-nums; }
-.formulas { margin: 0 16px; padding: 8px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); font-variant-numeric: tabular-nums; overflow-x: auto; }
-.formulas p { white-space: nowrap; }
+.formulas { margin: 0 16px; padding: 8px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); font-variant-numeric: tabular-nums; }
+.formulas p { overflow-wrap: anywhere; padding-left: 1.2em; text-indent: -1.2em; }
 .formulas sub { font-size: 0.72em; line-height: 0; }
 
 .part { padding: 20px 16px; border-top: 1px solid var(--line); }
