@@ -61,7 +61,7 @@ discussion:
   - "The porter lifts the trunk from the ground onto his head, then walks. In which part does he do work on the trunk?"
   - "A motor and a child can both raise the same bucket. What does the higher power of the motor buy you?"
 strings:
-  view.crate: Push a crate
+  view.crate: Crate
   view.jobs: Work or no work
   view.stairs: Stairs
   c.force: Push
