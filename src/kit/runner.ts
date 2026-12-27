@@ -69,6 +69,7 @@ export class Runner<P extends Params = any, S = any> {
     if (!pr) throw new Error(`${this.scene.id}: no preset "${name}"`);
     this.p = { ...this.scene.defaults, ...pr.params };
     this.restart();
+    this.touched = false; // a "Show me" button earns no star until the student changes something
     pr.setup?.(this.s, this.p);
     if (pr.until) {
       for (let i = 0; i < 60 / this.dt && !pr.until(this.s, this.p); i++) this.tick();

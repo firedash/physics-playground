@@ -127,10 +127,12 @@ describe.each(conceptIds)('%s', (id) => {
     }
     for (const name of Object.keys(scene.presets)) {
       const r = headless(scene);
+      r.touched = true;
       r.preset(name);
       show(r);
       r.run(1);
       show(r);
+      expect([...r.done], `stars from "Show me" ${name}`).toEqual([]);
     }
   });
 

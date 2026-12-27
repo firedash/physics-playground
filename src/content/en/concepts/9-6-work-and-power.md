@@ -5,7 +5,7 @@ class: 9
 strand: energy-and-machines
 level: 3
 ncert:
-  textbook: Exploration
+  textbook: "Exploration"
   chapter: 7
   chapterTitle: "Work, Energy, and Simple Machines"
   activity: ""
