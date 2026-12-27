@@ -184,11 +184,16 @@ export interface Needle {
 export const turn = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 /**
  * A needle swinging in a field: θ″ = k B sin(φ − θ) − c (ω − ω_water). `kB` is in 1/s². `drift` is the turning
- * speed of the liquid it floats in. The field gives a twist only, never a preferred start.
+ * speed of the liquid it floats in. Pointing exactly backwards, the twist would be zero. A real needle never
+ * balances there, because the smallest shake tips it over, so within about 12° of backwards the twist is kept
+ * at the size it has 12° away.
  */
 export function stepNeedle(n: Needle, bx: number, by: number, kB: number, damp: number, dt: number, drift = 0): void {
   const B = Math.hypot(bx, by);
-  if (B > 0) n.w += kB * B * Math.sin(Math.atan2(by, bx) - n.a) * dt;
+  if (B > 0) {
+    const d = turn(n.a, Math.atan2(by, bx));
+    n.w += kB * B * (Math.cos(d) < -0.98 ? (d < 0 ? -0.2 : 0.2) : Math.sin(d)) * dt;
+  }
   n.w = (n.w + damp * drift * dt) / (1 + damp * dt);
   n.a += n.w * dt;
 }

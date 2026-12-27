@@ -7,7 +7,7 @@ export const ITEMS = ['nail', 'foil', 'key', 'eraser', 'clip', 'copper', 'pencil
 export const IRON = new Set(['nail', 'clip', 'needle']);
 export const LEN = 116; // bar magnet on the tray
 export const WID = 28;
-export const HOME = (i: number) => ({ x: 38 + 71 * (i % 5), y: i < 5 ? 142 : 246 });
+export const HOME = (i: number) => ({ x: 44 + 68 * (i % 5), y: i < 5 ? 142 : 246 });
 const SOFT = 8;
 /** An iron thing starts to slide when a pole is this close (scene pixels). */
 const REACH = 50;

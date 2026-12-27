@@ -13,7 +13,7 @@ function tray(g: Pen, s: S, v: ViewInfo): void {
   s.items.forEach((it, i) => {
     const h = HOME(i);
     const col = it.tested ? (IRON.has(it.id) ? C.green : C.soft) : C.ink;
-    g.text(h.x, h.y + 29, v.t(`item.${it.id}`), { size: 11, align: 'center', color: C.ink, wrap: 66 });
+    g.text(h.x, h.y + 29, v.t(`item.${it.id}`), { size: 11, align: 'center', color: C.ink, wrap: 58 });
     if (it.tested) g.text(h.x, h.y + 54, v.t(IRON.has(it.id) ? 'pulled' : 'notPulled'), { size: 10, align: 'center', weight: 'bold', color: C.paper, bg: col });
     if (it.slot !== null) g.ellipse(h.x, h.y, 24, 11, { color: C.faint, width: 1, dash: [3, 3] });
   });

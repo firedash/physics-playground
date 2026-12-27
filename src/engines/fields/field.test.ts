@@ -93,9 +93,10 @@ it("Fleming's left-hand rule: forefinger field, middle finger current, thumb pus
 });
 
 it('a compass needle settles along the field from any start', () => {
-  for (const a of [-3, -1, 0.5, 2.9]) {
+  // −π/2 is exactly backwards, where sin gives no twist at all.
+  for (const a of [-Math.PI / 2, -3, -1, 0.5, 2.9, (3 * Math.PI) / 2 + 1e-9]) {
     const n = { a, w: 0 };
-    for (let i = 0; i < 240 * 12; i++) stepNeedle(n, 0, 1, 20, 2, 1 / 240);
+    for (let i = 0; i < 240 * 6; i++) stepNeedle(n, 0, 1, 20, 2, 1 / 240);
     expect(settledAt(n, Math.PI / 2, 0.02)).toBe(true);
   }
 });
