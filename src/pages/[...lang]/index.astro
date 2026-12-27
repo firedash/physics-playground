@@ -7,6 +7,7 @@ import { langPaths } from '../../lib/paths';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const u = useUi(lang);
+const count = (n: number) => (n === 1 ? u('class.scene') : u('class.scenes', { n }));
 const classes = curriculum.classes.map((c) => ({ ...c, ids: c.chapters.flatMap((ch) => ch.concepts).filter((id) => conceptIds.includes(id)) }));
 ---
 <Base lang={lang} page="home">
@@ -20,7 +21,7 @@ const classes = curriculum.classes.map((c) => ({ ...c, ids: c.chapters.flatMap((
       <section class="class-row" id={`class-${c.class}`} aria-labelledby={`h-${c.class}`}>
         <header>
           <h3 id={`h-${c.class}`}><a href={url(lang, `class/${c.class}`)}>{u('class.name', { n: c.class })}</a></h3>
-          <p>{u('class.scenes', { n: c.ids.length })}</p>
+          <p>{count(c.ids.length)}</p>
         </header>
         <ul class="cards">{c.ids.map((id) => <Card id={id} lang={lang} level="h4" />)}</ul>
       </section>
@@ -30,7 +31,7 @@ const classes = curriculum.classes.map((c) => ({ ...c, ids: c.chapters.flatMap((
     <h2 id="by-strand">{u('home.byStrand')}</h2>
     <ul class="strands">
       {curriculum.strands.filter((s) => s.concepts.some((id) => conceptIds.includes(id))).map((s) => (
-        <li><a href={url(lang, `strand/${s.id}`)}>{u(`strand.${s.id}`)}</a> <span>{u('class.scenes', { n: s.concepts.filter((id) => conceptIds.includes(id)).length })}</span></li>
+        <li><a href={url(lang, `strand/${s.id}`)}>{u(`strand.${s.id}`)}</a> <span>{count(s.concepts.filter((id) => conceptIds.includes(id)).length)}</span></li>
       ))}
     </ul>
   </section>
