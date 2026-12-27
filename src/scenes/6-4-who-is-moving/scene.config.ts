@@ -15,8 +15,8 @@ export default defineScene<P, S>({
   controls: [
     { type: 'choice', key: 'camera', options: ['road', 'bus'], when: street },
     { type: 'range', key: 'speed', min: 0, max: 8, step: 0.5, unit: 'm/s', when: street },
-    { type: 'button', key: 'wipe', when: street },
-    { type: 'button', key: 'back', when: (p) => p.view === 'sort' },
+    { type: 'button', key: 'wipe', still: true, when: street },
+    { type: 'button', key: 'back', still: true, when: (p) => p.view === 'sort' },
   ],
   init,
   step,

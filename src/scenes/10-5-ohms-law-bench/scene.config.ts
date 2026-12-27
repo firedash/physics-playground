@@ -13,7 +13,7 @@ export default defineScene<P, S>({
   defaults: { cells: 2, material: 'nichrome', length: 2, area: 0.5, keyOn: true, inLoop: false, water: false } as P,
   controls: [
     { type: 'range', key: 'cells', min: 1, max: 6, step: 1, always: true },
-    { type: 'button', key: 'record' },
+    { type: 'button', key: 'record', still: true },
     { type: 'choice', key: 'material', options: ['copper', 'aluminium', 'nichrome', 'x'] },
     { type: 'range', key: 'length', min: 1, max: 4, step: 0.5, unit: 'm', when: known },
     { type: 'range', key: 'area', min: 0.25, max: 1, step: 0.05, unit: 'mm²', when: known },

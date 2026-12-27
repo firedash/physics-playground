@@ -30,7 +30,7 @@ export default defineScene<P, S>({
     { type: 'range', key: 'm1', min: 1000, max: 3000, step: 500, unit: 'kg', when: pull },
     { type: 'range', key: 'm2', min: 1000, max: 3000, step: 500, unit: 'kg', when: pull },
     { type: 'range', key: 'r', min: 2, max: 6, step: 0.5, unit: 'm', always: true, when: pull },
-    { type: 'button', key: 'mark', when: pull },
+    { type: 'button', key: 'mark', still: true, when: pull },
     { type: 'switch', key: 'arrows', overlay: true, when: (p) => !pull(p) },
   ],
   init: (p, mem) => track(init(p), mem),

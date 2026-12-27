@@ -38,8 +38,10 @@ export interface SwitchControl<P> extends ControlBase<P> {
 }
 export interface ButtonControl<P> extends ControlBase<P> {
   type: 'button';
-  /** Runs `actions[key]`. */
+  /** Runs `actions[key]`. If the scene is paused it starts playing, so the result shows. */
   key: string;
+  /** True for a button that only notes or clears something, and must not start a paused scene. */
+  still?: boolean;
 }
 export type Control<P> = RangeControl<P> | ChoiceControl<P> | SwitchControl<P> | ButtonControl<P>;
 

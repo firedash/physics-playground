@@ -55,7 +55,7 @@ export default defineScene<P, S>({
     return Object.keys(TRAILS).map((k, i) => ({ id: `trail-${k}`, x: 20, y: laneY(i) + 9, r: 20, label: t('h.trail', { k: k.toUpperCase() }), tap: () => api.set('pick', k) }));
   },
   readouts(s, p, t) {
-    if (p.view === 'road') return [{ label: t('r.time'), value: s.t, unit: 's', always: true }, { label: t('r.dist'), value: s.x, unit: 'm', digits: 0, always: true }, { label: t('r.speed'), value: s.v, unit: 'm/s', color: C.velocity }];
+    if (p.view === 'road') return [{ label: t('r.time'), value: s.t, unit: 's', always: true }, { label: t('r.dist'), value: s.x, unit: 'm', digits: Number.isInteger(Math.round(s.x * 10) / 10) ? 0 : 1, always: true }, { label: t('r.speed'), value: s.v, unit: 'm/s', color: C.velocity }];
     if (p.view === 'school') return [{ label: t('r.time'), value: s.t, unit: 's', digits: 0, always: true }, { label: t('r.dist'), value: s.x, unit: 'm', digits: 0, always: true }];
     return [{ label: t('r.time'), value: s.t, unit: 's', always: true }];
   },

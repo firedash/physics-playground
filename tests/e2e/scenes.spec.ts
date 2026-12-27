@@ -47,7 +47,14 @@ for (const id of ids) {
       expect(await params(page)).toEqual(views ? { ...start, view: await page.locator('.view').nth(v).getAttribute('data-view') } : start);
     }
 
-    for (const b of await page.locator('.explain [data-show]').all()) await b.click();
+    for (const b of await page.locator('.explain [data-show]').all()) {
+      // The scene stays pinned at the top of a phone screen, so bring the button in below it
+      await b.evaluate((e) => {
+        e.scrollIntoView({ block: 'end', behavior: 'instant' });
+        scrollBy({ top: 80, behavior: 'instant' });
+      });
+      await b.click();
+    }
 
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(wide, 'sideways scroll').toBeLessThanOrEqual(0);

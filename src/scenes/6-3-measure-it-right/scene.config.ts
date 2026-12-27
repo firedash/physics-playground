@@ -23,7 +23,7 @@ export default defineScene<P, S>({
     { type: 'switch', key: 'broken', when: is('bench') },
     { type: 'range', key: 'reading', min: 3, max: 15, step: 0.1, unit: 'cm', always: true, when: is('bench') },
     { type: 'range', key: 'along', min: 10, max: 20, step: 0.1, unit: 'cm', always: true, when: is('map') },
-    { type: 'button', key: 'write', when: (p) => p.view !== 'table' },
+    { type: 'button', key: 'write', still: true, when: (p) => p.view !== 'table' },
   ],
   init,
   step,

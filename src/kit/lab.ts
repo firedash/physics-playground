@@ -85,6 +85,8 @@ export class PhysicsLab extends HTMLElement {
       },
       action: (k) => {
         this.runner.action(k);
+        const still = scene.controls.some((c) => c.type === 'button' && c.key === k && c.still);
+        if (!still && !this.stage.playing) this.stage.play(true);
         this.redraw(true);
       },
       used: (k) => this.rec.control(k),
@@ -148,7 +150,13 @@ export class PhysicsLab extends HTMLElement {
 
   /** On phones, keep the scene in sight above the controls when there is room for both. */
   private wireSticky(): void {
-    const fit = () => this.classList.toggle('stick', innerHeight > this.$('.stage').offsetHeight * 1.8);
+    const fit = () => {
+      const h = this.$('.stage').offsetHeight;
+      const on = innerHeight > h * 1.8;
+      this.classList.toggle('stick', on);
+      // Keeps whatever has the keyboard focus from hiding under the scene.
+      document.documentElement.style.scrollPaddingTop = on && innerWidth < 900 ? `${h + 8}px` : '';
+    };
     addEventListener('resize', fit);
     new ResizeObserver(fit).observe(this.$('.stage'));
     fit();

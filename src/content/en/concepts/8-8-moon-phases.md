@@ -96,7 +96,7 @@ strings:
   markDay: "Day {n}"
   title.eid: "Eid-ul-Fitr: always 12 lunar months apart"
   title.diwali: "Diwali: an extra month is added when needed"
-  about: "{d} {m}"
+  about: "about {d} {m}"
   extra: extra month
   days: days
   m0: Jan

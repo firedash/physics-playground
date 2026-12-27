@@ -13,7 +13,7 @@ export default defineScene<P, S>({
   controls: [
     { type: 'choice', key: 'torch', options: ['1', '2', '3', '4'], when: (p) => p.view === 'repair' },
     { type: 'choice', key: 'object', options: ['none', ...OBJECTS], when: hasGap },
-    { type: 'button', key: 'clear', when: (p) => p.view === 'build' },
+    { type: 'button', key: 'clear', still: true, when: (p) => p.view === 'build' },
     { type: 'switch', key: 'count', overlay: true },
   ],
   init,
