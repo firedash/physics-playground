@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { headless } from '../../../tests/unit/headless';
+import { poleField, turn } from '../../engines/fields/field';
 import scene from './scene.config';
 import { cutPoles, HOME, IRON, ITEMS, TABLE } from './model';
 
@@ -55,6 +56,29 @@ describe('magnet explorer', () => {
     const r = view('cut').run(3);
     const close = (x: number) => r.s.dust.filter((d) => Math.hypot(d.x - x, d.y - 104) < 32).length;
     expect(close(300) + close(60)).toBeGreaterThan(4 * close(180));
+  });
+
+  it('the compass ends along the field, whole or cut, either way round, also after each preset', () => {
+    const off = (r: ReturnType<typeof view>) => {
+      const [u, v] = poleField(cutPoles(r.s), r.s.comp.x, r.s.comp.y, 8);
+      return Math.abs(turn(r.s.comp.n.a, Math.atan2(v, u))) * (180 / Math.PI);
+    };
+    const r = view('cut');
+    for (const cuts of [0, 1, 2]) {
+      if (cuts) r.action('cut');
+      for (const [x, y] of [[58, 264], [180, 60], [330, 104], [180, 150]]) {
+        for (let k = 0; k < 2; k++) {
+          r.action('flip');
+          r.drag('compass', x, y).run(3);
+          expect(off(r), `${cuts} cuts at ${x},${y}`).toBeLessThan(3);
+        }
+      }
+    }
+    for (const name of ['ends', 'halves']) {
+      const q = headless(scene);
+      q.preset(name);
+      expect(off(q.run(2)), name).toBeLessThan(3);
+    }
   });
 
   it('every challenge can be won', () => {
