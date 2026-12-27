@@ -55,6 +55,14 @@ test('a two-step challenge opens its question only after the scene part', async 
 
 test('the exit ticket makes one anonymous row and shows what changed', async ({ page }) => {
   const errors = watch(page);
+  const { endpoint, key } = siteConfig.feedback;
+  const posts: any[] = [];
+  // A stand-in for the Sheet: tests must never write to the real one.
+  if (endpoint)
+    await page.route(endpoint, (r) => {
+      posts.push(r.request().postDataJSON());
+      return r.fulfill({ json: { ok: true, saved: 1 }, headers: { 'access-control-allow-origin': '*' } });
+    });
   await open(page, PILOT);
   await guess(page, 'energy-used-up');
   await page.locator('#c-mass').press('ArrowRight');
@@ -65,9 +73,10 @@ test('the exit ticket makes one anonymous row and shows what changed', async ({ 
   await expect(page.locator('[data-left=learned]')).toContainText('253');
   await page.locator('#class_code').fill('9b');
   await page.locator('.ticket button[type=submit]').click();
-  await expect(page.locator('.ticket .result')).toContainText('Saved on this device');
+  await expect(page.locator('.ticket .result')).toContainText(endpoint ? 'Sent to your teacher' : 'Saved on this device');
   await expect(page.locator('.ticket .result')).toContainText('changed your mind');
-  const rows = await page.evaluate(() => JSON.parse(localStorage.getItem('pil:queue')!));
+  if (endpoint) expect(posts).toMatchObject([{ key, schema: 1 }]);
+  const rows = endpoint ? posts[0].rows : await page.evaluate(() => JSON.parse(localStorage.getItem('pil:queue')!));
   expect(rows).toHaveLength(1);
   expect(rows[0]).toMatchObject({ concept_id: PILOT, concept_version: 1, class_code: '9B', predict_before: 'energy-used-up', predict_after: 'correct', transfer_answer: '196 J', transfer_correct: true, confidence: 3, learned: 'Energy moves between forms.', controls_used: 'mass:1', lang: 'en' });
   expect(errors).toEqual([]);
