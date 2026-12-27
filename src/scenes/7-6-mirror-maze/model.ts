@@ -38,7 +38,7 @@ export const STAGES: Record<string, Stage> = {
   two: { from: [16, 255], dir: [1, 0], goal: [90, 75], r: 14, walls: [[30, 165, 255, W]], mirrors: [[180, 45], [240, 105]] },
   three: { from: [16, 255], dir: [1, 0], goal: [38, 36], r: 14, walls: [[0, 200, 280, W], [80, 96, 280, W]], mirrors: [[150, 45], [225, 45], [300, 45]] },
   // The light comes level from the giraffe's head; the goal is the child's eye.
-  scope: { from: [292, 62], dir: [-1, 0], goal: [62, 232], r: 10, walls: [[168, 112, 14, 170]], mirrors: [[32, 110], [32, 165]] },
+  scope: { from: [292, 62], dir: [-1, 0], goal: [62, 232], r: 10, walls: [[168, 112, 14, 170], [0, 282, 360, 14]], mirrors: [[32, 110], [32, 165]] },
 };
 export const stageOf = (p: P) => (p.view === 'scope' ? 'scope' : p.level);
 export const turns = (p: P) => [p.a1, p.a2, p.a3];
