@@ -37,11 +37,21 @@ describe('ticket queue', () => {
 
   it('sends in batches of 20 and never twice when calls overlap', async () => {
     const store = memory();
-    store.set('queue', Array.from({ length: 45 }, (_, i) => row(`r${i}`)));
+    store.set('outbox', Array.from({ length: 45 }, (_, i) => row(`r${i}`)));
     const sizes: number[] = [];
     const q = new FeedbackQueue(store, { send: async (r) => (await new Promise((ok) => setTimeout(ok, 2)), sizes.push(r.length), true) });
     await Promise.all([q.flush(), q.flush(), q.flush()]);
     expect(sizes).toEqual([20, 20, 5]);
+  });
+
+  it('never sends tickets that were promised to stay on the device', async () => {
+    const store = memory();
+    expect(await new FeedbackQueue(store, null).add(row('private'))).toBe('kept');
+    const got: string[] = [];
+    const q = new FeedbackQueue(store, { send: async (rows) => (got.push(...rows.map((r) => r.response_id)), true) });
+    await q.flush();
+    expect(await q.add(row('later'))).toBe('sent');
+    expect(got).toEqual(['later']);
   });
 
   it('keeps answers on the device when no backend is set, and says so when it cannot', async () => {
