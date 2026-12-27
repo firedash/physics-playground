@@ -5,7 +5,7 @@ class: 10
 strand: electricity-and-magnetism
 level: 3
 ncert:
-  textbook: Science
+  textbook: "Science, Class X"
   chapter: 11
   chapterTitle: "Electricity"
   activity: ""

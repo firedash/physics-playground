@@ -5,7 +5,7 @@ class: 7
 strand: electricity-and-magnetism
 level: 1
 ncert:
-  textbook: Curiosity
+  textbook: "Curiosity, Grade 7"
   chapter: 3
   chapterTitle: "Electricity: Circuits and their Components"
   activity: ""

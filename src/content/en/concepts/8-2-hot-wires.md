@@ -5,7 +5,7 @@ class: 8
 strand: electricity-and-magnetism
 level: 2
 ncert:
-  textbook: Curiosity
+  textbook: "Curiosity, Grade 8"
   chapter: 4
   chapterTitle: "Electricity: Magnetic and Heating Effects"
   activity: ""
