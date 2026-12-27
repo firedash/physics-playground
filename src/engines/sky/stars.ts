@@ -62,3 +62,9 @@ export const FIGURES: Record<string, string[][]> = {
   archer: [['alnasl', 'kausMedia', 'kausAustralis', 'ascella', 'nunki', 'phiSgr', 'kausBorealis', 'kausMedia', 'phiSgr', 'ascella']],
   pegasus: [['markab', 'scheat', 'alpheratz', 'algenib', 'markab'], ['alpheratz', 'mirach', 'almach']],
 };
+
+/** Stars with a name worth learning, most useful first. */
+export const NAMED = [
+  'polaris', 'dubhe', 'mizar', 'kochab', 'sirius', 'arcturus', 'capella', 'vega', 'rigel', 'betelgeuse', 'spica', 'antares', 'regulus', 'aldebaran',
+  'pollux', 'procyon', 'altair', 'deneb', 'krittika', 'shaula', 'fomalhaut', 'canopus', 'schedar', 'alphard',
+];
