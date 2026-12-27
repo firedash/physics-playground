@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Hero from '../../components/Hero.astro';
+import { conceptIds, curriculum, url, useUi } from '../../lib/content';
+import { langPaths } from '../../lib/paths';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const u = useUi(lang);
+const count = (n: number) => (n === 1 ? u('class.scene') : u('class.scenes', { n }));
+const classes = curriculum.classes.map((c) => ({ ...c, ids: c.chapters.flatMap((ch) => ch.concepts).filter((id) => conceptIds.includes(id)) }));
+---
+<Base lang={lang} page="home">
+  <Hero lang={lang} />
+  <section class="wrap" aria-labelledby="by-class">
+    <h2 id="by-class">{u('home.byClass')}</h2>
+    <nav class="class-jump" aria-labelledby="by-class">
+      {classes.map((c) => <a href={`#class-${c.class}`}>{c.class}</a>)}
+    </nav>
+    {classes.map((c) => (
+      <section class="class-row" id={`class-${c.class}`} aria-labelledby={`h-${c.class}`}>
+        <header>
+          <h3 id={`h-${c.class}`}><a href={url(lang, `class/${c.class}`)}>{u('class.name', { n: c.class })}</a></h3>
+          <p>{count(c.ids.length)}</p>
+        </header>
+        <ul class="cards">{c.ids.map((id) => <Card id={id} lang={lang} level="h4" />)}</ul>
+      </section>
+    ))}
+  </section>
+  <section class="wrap" aria-labelledby="by-strand">
+    <h2 id="by-strand">{u('home.byStrand')}</h2>
+    <ul class="strands">
+      {curriculum.strands.filter((s) => s.concepts.some((id) => conceptIds.includes(id))).map((s) => (
+        <li><a href={url(lang, `strand/${s.id}`)}>{u(`strand.${s.id}`)}</a> <span>{count(s.concepts.filter((id) => conceptIds.includes(id)).length)}</span></li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap privacy" aria-labelledby="privacy">
+    <h2 id="privacy">{u('home.privacy.title')}</h2>
+    <p>{u('home.privacy')}</p>
+  </section>
+</Base>

@@ -1,0 +1,45 @@
+---
+import { asset, useUi } from '../lib/content';
+import type { Lang } from '../../site.config';
+interface Props { lang: Lang; klass: number }
+const { lang, klass } = Astro.props;
+const u = useUi(lang);
+const words = { idle: u('class.save'), saving: u('class.saving', { n: '{n}', total: '{total}' }), saved: u('class.saved'), fail: u('class.saveFail'), no: u('class.saveNo') };
+---
+<div class="offline" data-pack={asset(`offline/${lang}-class-${klass}.json`)} data-words={JSON.stringify(words)}>
+  <button type="button" class="btn">{u('class.save')}</button>
+  <p role="status"></p>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('.offline')!;
+  const words = JSON.parse(box.dataset.words!);
+  const say = box.querySelector('p')!;
+  const button = box.querySelector('button')!;
+  button.addEventListener('click', async () => {
+    if (!('caches' in window) || !navigator.serviceWorker) {
+      say.textContent = words.no;
+      return;
+    }
+    button.disabled = true;
+    try {
+      const { urls } = (await (await fetch(box.dataset.pack!, { cache: 'no-cache' })).json()) as { urls: string[] };
+      const cache = await caches.open('pil');
+      let n = 0;
+      const next = async (): Promise<void> => {
+        const url = urls.shift();
+        if (!url) return;
+        const res = await fetch(url, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`${res.status} ${url}`);
+        await cache.put(url, res);
+        say.textContent = words.saving.replace('{n}', String(++n)).replace('{total}', String(total));
+        return next();
+      };
+      const total = urls.length;
+      await Promise.all([next(), next(), next(), next()]);
+      say.textContent = words.saved;
+    } catch {
+      say.textContent = words.fail;
+      button.disabled = false;
+    }
+  });
+</script>

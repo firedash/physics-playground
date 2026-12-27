@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { defaultLang, url, useUi } from '../../lib/content';
+import { langPaths } from '../../lib/paths';
+import { renderBody } from '../../lib/markdown';
+import guide from '../../content/en/teachers.md?raw';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const u = useUi(lang);
+// ~/ in the guide stands for the site's own address.
+const html = renderBody(guide.replaceAll('](~/', `](${url(defaultLang)}`)).replace(/<table>/g, '<div class="table" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>');
+---
+<Base lang={lang} title={u('nav.teachers')} path="teachers" page="listing">
+  <div class="wrap">
+    {lang !== defaultLang && <p class="notice">{u('page.untranslated')}</p>}
+    <article class="guide" lang={defaultLang} set:html={html} />
+  </div>
+</Base>

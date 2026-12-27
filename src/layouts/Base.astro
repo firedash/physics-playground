@@ -1,0 +1,43 @@
+---
+import '../styles/site.css';
+import { asset, languages, url, useUi } from '../lib/content';
+import type { Lang } from '../../site.config';
+
+interface Props { lang: Lang; title?: string; description?: string; path?: string; page?: string }
+const { lang, title, description, path = '', page = '' } = Astro.props;
+const u = useUi(lang);
+const full = title ? `${title} · ${u('site.name')}` : u('site.name');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description ?? u('site.description')} />
+    <meta name="theme-color" content="#16254a" />
+    <link rel="manifest" href={asset('manifest.webmanifest')} />
+    <link rel="icon" href={asset('icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('icon-192.png')} />
+    {languages.length > 1 && languages.map((l) => <link rel="alternate" hreflang={l.code} href={new URL(url(l.code, path), Astro.site)} />)}
+    <script is:inline>if (new URLSearchParams(location.search).get('teacher') === '1') document.documentElement.dataset.teacher = '';</script>
+    <slot name="head" />
+  </head>
+  <body class={page}>
+    <a class="skip" href="#main">{u('nav.skip')}</a>
+    <header class="top">
+      <a class="brand" href={url(lang)}>
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 8 Q16 34 29 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 8H29" stroke="#ffb81c" stroke-width="1.8" stroke-dasharray="3 3"/><circle cx="5.6" cy="9.4" r="4.2" fill="#ffb81c"/></svg>
+        <span>{u('site.name')}</span>
+      </a>
+      <nav aria-label={u('nav.main')}>
+        <a class="nav-teach" href={url(lang, 'teachers')}>{u('nav.teachers')}</a>
+        {languages.filter((l) => l.code !== lang).map((l) => <a href={url(l.code, path)} lang={l.code} hreflang={l.code} aria-label={`${u('nav.language')}: ${l.name}`}>{l.name}</a>)}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <script>
+      import '../lib/client';
+    </script>
+  </body>
+</html>

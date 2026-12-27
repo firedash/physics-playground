@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Card from '../../../components/Card.astro';
+import SaveOffline from '../../../components/SaveOffline.astro';
+import { conceptIds, curriculum, url, useUi } from '../../../lib/content';
+import { langPaths } from '../../../lib/paths';
+export const getStaticPaths = () => langPaths().flatMap((l) => curriculum.classes.map((c) => ({ params: { ...l.params, n: String(c.class) }, props: { ...l.props, klass: c } })));
+const { lang, klass } = Astro.props;
+const u = useUi(lang);
+const chapters = klass.chapters.map((ch) => ({ ...ch, concepts: ch.concepts.filter((id) => conceptIds.includes(id)) })).filter((ch) => ch.concepts.length);
+---
+<Base lang={lang} title={u('class.name', { n: klass.class })} path={`class/${klass.class}`} page="listing">
+  <div class="wrap">
+    <p class="crumb"><a href={url(lang)}>{u('nav.home')}</a></p>
+    <h1>{u('class.name', { n: klass.class })}</h1>
+    <p class="book" lang="en">{klass.textbook}</p>
+    <SaveOffline lang={lang} klass={klass.class} />
+    {chapters.map((ch) => (
+      <section aria-labelledby={`ch-${ch.chapter}`}>
+        <h2 id={`ch-${ch.chapter}`}><small>{u('class.chapter', { n: ch.chapter })}</small> <span lang="en">{ch.title}</span></h2>
+        <ul class="cards">{ch.concepts.map((id) => <Card id={id} lang={lang} />)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>

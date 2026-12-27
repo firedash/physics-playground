@@ -1,0 +1,291 @@
+{
+  "classes": [
+    {
+      "class": 6,
+      "textbook": "Curiosity, Grade 6",
+      "chapters": [
+        {
+          "chapter": 4,
+          "title": "Exploring Magnets",
+          "concepts": [
+            "6-1-magnet-explorer",
+            "6-2-find-north"
+          ]
+        },
+        {
+          "chapter": 5,
+          "title": "Measurement of Length and Motion",
+          "concepts": [
+            "6-3-measure-it-right",
+            "6-4-who-is-moving"
+          ]
+        },
+        {
+          "chapter": 7,
+          "title": "Temperature and its Measurement",
+          "concepts": [
+            "6-5-thermometer-lab"
+          ]
+        },
+        {
+          "chapter": 8,
+          "title": "A Journey through States of Water",
+          "concepts": [
+            "6-6-where-did-the-water-go"
+          ]
+        },
+        {
+          "chapter": 12,
+          "title": "Beyond Earth",
+          "concepts": [
+            "6-7-night-sky"
+          ]
+        }
+      ]
+    },
+    {
+      "class": 7,
+      "textbook": "Curiosity, Grade 7",
+      "chapters": [
+        {
+          "chapter": 3,
+          "title": "Electricity: Circuits and their Components",
+          "concepts": [
+            "7-1-circuit-builder"
+          ]
+        },
+        {
+          "chapter": 7,
+          "title": "Heat Transfer in Nature",
+          "concepts": [
+            "7-2-heat-on-the-move"
+          ]
+        },
+        {
+          "chapter": 8,
+          "title": "Measurement of Time and Motion",
+          "concepts": [
+            "7-3-pendulum-timekeeper",
+            "7-4-speed-check"
+          ]
+        },
+        {
+          "chapter": 11,
+          "title": "Light: Shadows and Reflections",
+          "concepts": [
+            "7-5-shadow-studio",
+            "7-6-mirror-maze"
+          ]
+        },
+        {
+          "chapter": 12,
+          "title": "Earth, Moon, and the Sun",
+          "concepts": [
+            "7-7-day-night-seasons"
+          ]
+        }
+      ]
+    },
+    {
+      "class": 8,
+      "textbook": "Curiosity, Grade 8",
+      "chapters": [
+        {
+          "chapter": 4,
+          "title": "Electricity: Magnetic and Heating Effects",
+          "concepts": [
+            "8-1-electromagnet-workshop",
+            "8-2-hot-wires"
+          ]
+        },
+        {
+          "chapter": 5,
+          "title": "Exploring Forces",
+          "concepts": [
+            "8-3-force-playground",
+            "8-4-weight-mass-floating"
+          ]
+        },
+        {
+          "chapter": 6,
+          "title": "Pressure, Winds, Storms, and Cyclones",
+          "concepts": [
+            "8-5-pressure-lab"
+          ]
+        },
+        {
+          "chapter": 7,
+          "title": "Particulate Nature of Matter",
+          "concepts": [
+            "8-6-particle-zoom"
+          ]
+        },
+        {
+          "chapter": 10,
+          "title": "Light: Mirrors and Lenses",
+          "concepts": [
+            "8-7-curved-mirrors-lenses"
+          ]
+        },
+        {
+          "chapter": 11,
+          "title": "Keeping Time with the Skies",
+          "concepts": [
+            "8-8-moon-phases"
+          ]
+        }
+      ]
+    },
+    {
+      "class": 9,
+      "textbook": "Exploration",
+      "chapters": [
+        {
+          "chapter": 4,
+          "title": "Describing Motion Around Us",
+          "concepts": [
+            "9-1-motion-grapher",
+            "9-2-going-round"
+          ]
+        },
+        {
+          "chapter": 6,
+          "title": "How Forces Affect Motion",
+          "concepts": [
+            "9-3-newtons-laws-lab",
+            "9-4-falling-and-orbits"
+          ]
+        },
+        {
+          "chapter": 7,
+          "title": "Work, Energy, and Simple Machines",
+          "concepts": [
+            "9-5-energy-park",
+            "9-6-work-and-power",
+            "9-7-simple-machines"
+          ]
+        },
+        {
+          "chapter": 10,
+          "title": "Sound Waves: Characteristics and Applications",
+          "concepts": [
+            "9-8-sound-lab"
+          ]
+        }
+      ]
+    },
+    {
+      "class": 10,
+      "textbook": "Science, Class X",
+      "chapters": [
+        {
+          "chapter": 9,
+          "title": "Light – Reflection and Refraction",
+          "concepts": [
+            "10-1-ray-optics-bench",
+            "10-2-bending-light"
+          ]
+        },
+        {
+          "chapter": 10,
+          "title": "The Human Eye and the Colourful World",
+          "concepts": [
+            "10-3-eye-and-lens",
+            "10-4-prism-rainbow-sky"
+          ]
+        },
+        {
+          "chapter": 11,
+          "title": "Electricity",
+          "concepts": [
+            "10-5-ohms-law-bench",
+            "10-6-series-parallel-bill"
+          ]
+        },
+        {
+          "chapter": 12,
+          "title": "Magnetic Effects of Electric Current",
+          "concepts": [
+            "10-7-magnetic-field-explorer",
+            "10-8-force-on-a-wire"
+          ]
+        }
+      ]
+    }
+  ],
+  "strands": [
+    {
+      "id": "motion-and-forces",
+      "concepts": [
+        "6-3-measure-it-right",
+        "6-4-who-is-moving",
+        "7-3-pendulum-timekeeper",
+        "7-4-speed-check",
+        "8-3-force-playground",
+        "8-4-weight-mass-floating",
+        "9-1-motion-grapher",
+        "9-2-going-round",
+        "9-3-newtons-laws-lab"
+      ]
+    },
+    {
+      "id": "energy-and-machines",
+      "concepts": [
+        "9-5-energy-park",
+        "9-6-work-and-power",
+        "9-7-simple-machines"
+      ]
+    },
+    {
+      "id": "heat-and-matter",
+      "concepts": [
+        "6-5-thermometer-lab",
+        "6-6-where-did-the-water-go",
+        "7-2-heat-on-the-move",
+        "8-5-pressure-lab",
+        "8-6-particle-zoom"
+      ]
+    },
+    {
+      "id": "light",
+      "concepts": [
+        "7-5-shadow-studio",
+        "7-6-mirror-maze",
+        "8-7-curved-mirrors-lenses",
+        "10-1-ray-optics-bench",
+        "10-2-bending-light",
+        "10-3-eye-and-lens",
+        "10-4-prism-rainbow-sky"
+      ]
+    },
+    {
+      "id": "electricity-and-magnetism",
+      "concepts": [
+        "6-1-magnet-explorer",
+        "6-2-find-north",
+        "7-1-circuit-builder",
+        "8-1-electromagnet-workshop",
+        "8-2-hot-wires",
+        "10-5-ohms-law-bench",
+        "10-6-series-parallel-bill",
+        "10-7-magnetic-field-explorer",
+        "10-8-force-on-a-wire"
+      ]
+    },
+    {
+      "id": "sky-and-earth",
+      "concepts": [
+        "6-7-night-sky",
+        "7-7-day-night-seasons",
+        "8-8-moon-phases",
+        "9-4-falling-and-orbits"
+      ]
+    },
+    {
+      "id": "sound",
+      "concepts": [
+        "9-8-sound-lab"
+      ]
+    }
+  ]
+}
