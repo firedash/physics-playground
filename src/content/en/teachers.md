@@ -67,7 +67,12 @@ Every word is in a text file: `src/content/en/concepts/` has one file per scene.
 - Fill in `activity` with the matching activity from your textbook. It is empty because we did not want to guess.
 - To change how a scene behaves, ask Claude Code. Name the scene and say what you saw in the summary.
 
-Please check these against your textbooks: each scene's chapter link, and whether [Falling and orbits](~/c/9-4-falling-and-orbits/) (Class 9) and the fuse in [Hot wires](~/c/8-2-hot-wires/) (Class 8) belong in your course.
+Please check these against your textbooks:
+
+- Each scene's class and chapter, and whether [Falling and orbits](~/c/9-4-falling-and-orbits/) (Class 9) belongs in your course at all.
+- [Hot wires](~/c/8-2-hot-wires/) (Class 8) has an optional fuse. It is off until someone switches it on.
+- [Going round in circles](~/c/9-2-going-round/) (Class 9) shows the formula a = v²/r next to the numbers. No challenge needs it.
+- [Ohm's law bench](~/c/10-5-ohms-law-bench/) (Class 10) uses 1.0 × 10⁻⁶ Ω m for nichrome, the measured value. Your textbook's table may print a different number.
 
 ## Privacy
 

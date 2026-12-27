@@ -19,6 +19,7 @@ One concept = four files plus a short model note. Copy the shape of `9-5-energy-
 - `v.numbers` is the "Show numbers" switch: off by default in Classes 6–8, on in 9–10. Values and formulas belong behind it, except where the chapter is about measuring (`always: true`).
 - `views` are tabs. The chosen one is `p.view`; limit a control to a tab with `when`.
 - Things on the canvas that move or can be tapped are `handles`. They get keyboard and screen-reader support for free. Every action on the canvas must be a handle or a control.
+- A `button` control starts a paused scene, so its result shows. Add `still: true` if it only notes or clears something. A preset never earns a star.
 - `change(s, p, key, mem)` returns true if the change needs no restart. Prefer live changes: the student should see the effect at once.
 - `mem` survives restarts, for challenges that compare runs.
 - Sorting, ordering, multiple-choice and number questions need no scene code: use `sort`, `order` or `ask` in the content file. If the same id is also in `scene.challenges`, the student must do it in the scene first and then answer.

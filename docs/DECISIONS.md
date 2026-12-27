@@ -19,3 +19,7 @@ Where the build spec left something open, or was changed. Scene-level decisions 
 | Backend key | The script refuses every write while the key is still `change-me` | Avoids an open sheet by accident |
 | Summary tab | A custom function recalculates it; one row per scene version | Shows results before and after a tuning change side by side |
 | Pull-request preview | The built site is attached to the test run as a download | GitHub Pages serves one site per repository |
+| Stars | A "Show me" button never earns a star; the student has to change something after it | A star should show that the student did it |
+| Buttons while paused | Pressing a scene button such as "Drop again" starts a paused scene, unless the button only notes or clears something (`still: true`) | Otherwise the button seems to do nothing |
+| Festival dates in 8.8 | Worked out from average lunar months and shown as "about" | They can be a day or two from the real date |
+| Drawn larger than life | Colour spread and air refraction (10.4) and the image's shift from the retina (10.3) | The real effect is too small to see. Each page says so under "What this scene leaves out" |
